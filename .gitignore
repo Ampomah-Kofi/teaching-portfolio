@@ -1,0 +1,9 @@
+# Keep these out of the public GitHub repo
+# Copyrighted textbook chapters
+slides/Book Chapters/
+# Old versions of the site (local only)
+backup/
+# Duplicate recording; the site uses video/teaching-recording.mp4
+video/sample-lecture.mp4
+# Notes for Claude
+CLAUDE.md

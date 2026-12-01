@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kofi Ampomah Teaching Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: quiet product-page rhythm. Frosted menu bar, large centered headline per page, generous white space, soft grey tiles, one blue accent. */
+:root{
+  --bg:#ffffff; --tile:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73; --rule:#d2d2d7;
+  --accent:#0066cc; --hero-bg:#000000; --hero-ink:#f5f5f7; --hero-muted:#a1a1a6; --nav:rgba(255,255,255,.78);
+  --c1:#0a6cff; --c2:#f0306a; --c3:#e8590c; --c4:#159a52; --c5:#7a4df2; --c6:#0892a8; --c7:#d6249f; --c8:#2456e6; --c9:#a16207; --hue:var(--c1); --on-hue:#ffffff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --tile:#1d1d1f; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#424245;
+  --accent:#2997ff; --hero-bg:#1d1d1f; --hero-ink:#f5f5f7; --hero-muted:#a1a1a6; --nav:rgba(22,22,23,.78); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --tile:#1d1d1f; --ink:#f5f5f7; --muted:#a1a1a6; --rule:#424245;
+  --accent:#2997ff; --hero-bg:#1d1d1f; --hero-ink:#f5f5f7; --hero-muted:#a1a1a6; --nav:rgba(22,22,23,.78); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.53;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.in{max-width:1024px;margin:0 auto;padding-inline:22px}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:4px 28px;flex-wrap:wrap;padding-block:11px}
+.brand{font-weight:600;font-size:1.06rem;color:var(--ink);letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.brand span{display:none}
+.menu{display:flex;gap:2px 22px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.menu a{font-size:.76rem;color:var(--muted);letter-spacing:0}
+.menu a:hover{color:var(--ink);text-decoration:none}
+.menu a.on{color:var(--ink)}
+
+.banner{text-align:center;padding-block:96px 24px}
+.banner .kicker{font-size:1.06rem;font-weight:600;color:var(--muted);margin:0 0 10px;letter-spacing:-.01em}
+.banner h1{font-weight:600;font-size:clamp(2.4rem,6.4vw,4.5rem);line-height:1.06;letter-spacing:-.03em;margin:0 auto;max-width:17ch;text-wrap:balance}
+.banner p.sub{font-size:clamp(1.15rem,2.3vw,1.5rem);line-height:1.35;color:var(--muted);margin:20px auto 0;max-width:34ch;letter-spacing:-.015em;text-wrap:balance}
+.home .banner{background:var(--hero-bg);color:var(--hero-ink);padding-block:132px 124px}
+.home .banner .kicker,.home .banner p.sub{color:var(--hero-muted)}
+.home .banner h1{font-size:clamp(2.8rem,8vw,5.6rem);max-width:13ch}
+
+.page{padding-bottom:120px;scroll-margin-top:120px}
+.block{padding-block:84px 0}
+h2{font-weight:600;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+h3{font-weight:600;font-size:1.3rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:1.15em}
+li{margin-bottom:7px}
+.prose{max-width:680px;margin-inline:auto}
+.note{color:var(--muted);font-size:.82rem;line-height:1.45;letter-spacing:0}
+.tag{display:none}
+
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start;max-width:860px;margin-inline:auto}
+.about .prose{margin:0}
+.about p{font-size:1.18rem;line-height:1.5;color:var(--muted)}
+.about p:first-of-type{color:var(--ink)}
+.avatar{object-fit:cover;object-position:50% 20%;height:auto;width:200px;max-width:100%;aspect-ratio:1;border-radius:50%;background:var(--tile);color:var(--muted);display:grid;place-items:center;font-weight:600;font-size:3.6rem;letter-spacing:-.04em}
+.chips{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{color:var(--muted);font-size:.82rem;margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--tile);border-radius:22px;padding:34px 32px;min-width:0}
+a.card{color:var(--ink);display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+a.card:hover{text-decoration:none;transform:scale(1.015)}
+a.card h3{font-size:1.5rem}
+a.card p{margin:0;color:var(--muted)}
+a.card .go{display:inline-block;margin-top:18px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+
+.quote{text-align:center;font-weight:600;font-size:clamp(1.7rem,4.4vw,3.2rem);line-height:1.12;letter-spacing:-.028em;margin:0 auto;max-width:22ch;text-wrap:balance}
+.quote small{display:block;font-weight:400;font-size:1.06rem;line-height:1.4;letter-spacing:-.01em;color:var(--muted);margin:22px auto 0;max-width:44ch}
+
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding-block:34px;border-top:1px solid var(--rule)}
+.step:first-child{border-top:0;padding-top:0}
+.step .n{font-weight:600;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:var(--rule)}
+.step h3{font-size:1.5rem}
+.step p{color:var(--muted);font-size:1.12rem;margin:0}
+
+.bars{display:grid;gap:14px;margin:22px 0 18px}
+.bar-row{display:grid;grid-template-columns:118px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:.86rem}
+.track{background:var(--rule);height:6px;border-radius:3px;overflow:hidden}
+.fill{background:var(--muted);height:6px;border-radius:3px}
+.bar-row.top{font-weight:600}
+.bar-row.top .fill{background:var(--accent)}
+.bar-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem;line-height:1.45}
+th{text-align:left;padding:0 20px 12px 0;font-weight:600;font-size:.76rem;color:var(--muted);border-bottom:1px solid var(--rule)}
+td{vertical-align:top;border-bottom:1px solid var(--rule);padding:16px 20px 16px 0}
+td:first-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.timeline{list-style:none;padding:0;margin:0 auto;max-width:760px}
+.timeline li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding-block:28px;border-top:1px solid var(--rule);margin:0}
+.timeline li:first-child{border-top:0}
+.timeline .t{font-weight:600;font-size:1.3rem;letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.timeline p{margin:0;color:var(--muted);font-size:1.08rem}
+
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 18px}
+.slides figure{margin:0;min-width:0}
+.slides img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
+.slides figcaption{font-size:.8rem;color:var(--muted);margin-top:10px}
+.delta{display:flex;gap:36px;flex-wrap:wrap;color:var(--muted);font-size:.86rem}
+.delta strong{display:block;font-weight:600;font-size:3.4rem;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);font-size:.74rem;background:var(--tile)}
+
+/* bright page colours: each page carries its own hue */
+.banner{background:var(--hue);color:var(--on-hue);padding-block:92px 84px}
+.banner .kicker{color:var(--on-hue);opacity:.86}
+.banner p.sub{color:var(--on-hue);opacity:.92}
+.home .banner{background:linear-gradient(135deg,var(--c1) 0%,var(--c5) 48%,var(--c2) 100%);color:var(--on-hue)}
+.home .banner .kicker,.home .banner p.sub{color:var(--on-hue)}
+.grid>a.card{color:var(--on-hue);background:var(--hue)}
+a.card p,a.card .go{color:var(--on-hue)}
+a.card p{opacity:.92}
+a.card .go{font-weight:600}
+.step .n{color:var(--hue)}
+.timeline .t{color:var(--hue)}
+.bar-row.top .fill{background:var(--hue)}
+.delta strong{color:var(--hue)}
+.delta div:last-child strong{color:var(--muted)}
+.quote{color:var(--hue)}
+.quote small{color:var(--muted)}
+.card h3{color:var(--ink)}
+a.card h3{color:var(--on-hue)}
+th{color:var(--hue)}
+.avatar{box-shadow:0 0 0 5px var(--bg),0 0 0 9px var(--c3)}
+.chips li{color:var(--on-hue);background:var(--c6);padding:4px 13px;border-radius:999px;font-weight:600}
+.chips li:nth-child(2){background:var(--c2)}.chips li:nth-child(3){background:var(--c3)}.chips li:nth-child(4){background:var(--c5)}.chips li:nth-child(5){background:var(--c4)}
+.chips{gap:8px}
+.menu a.on{color:var(--c1);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.pills li{background:var(--tile);border-radius:999px;padding:8px 18px;margin:0;font-weight:600;font-size:.95rem}
+.qlist{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:760px;margin-inline:auto}
+.qlist li{background:var(--tile);border-left:6px solid var(--hue);border-radius:14px;padding:18px 22px;margin:0;font-size:1.12rem;font-weight:600;letter-spacing:-.015em}
+.center{text-align:center}
+@media (max-width:720px){.banner{padding-block:56px 52px}}
+
+/* draft boxes: text Kofi still has to write. Remove each one once filled in. */
+.todo{border:2px dashed var(--hue);border-radius:14px;padding:14px 18px;margin:16px 0 0;font-size:.92rem;line-height:1.45;color:var(--muted)}
+.todo::before{content:"To write";display:block;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hue);margin-bottom:4px}
+.todo p:last-child,.todo ul:last-child{margin-bottom:0}
+
+/* activities page */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.act .meta{font-size:.8rem;font-weight:600;color:var(--hue);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.act .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:0}
+.act.soon{background:transparent;border:1px dashed var(--rule)}
+.act.soon .meta{color:var(--muted)}
+.pdf::after{content:" (PDF)";color:var(--muted);font-size:.85em}
+.count{display:flex;gap:36px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center}
+.count strong{display:block;font-weight:600;font-size:3.4rem;line-height:1;letter-spacing:-.04em;color:var(--hue)}
+
+/* philosophy: the whole statement on one screen */
+#philosophy .banner{padding-block:52px 44px}
+#philosophy .banner h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:26ch}
+#philosophy .block{padding-top:40px}
+.sheet{max-width:760px;margin:0 auto 22px;background:var(--tile);border-radius:22px;padding:52px 60px;border-top:6px solid var(--hue)}
+.sheet header{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:26px}
+.sheet .doc{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hue);margin:0 0 6px}
+.sheet .who{font-size:1.9rem;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0 0 6px}
+.sheet .role{font-size:.86rem;color:var(--muted);margin:0}
+.sheet>p{font-size:1.04rem;line-height:1.7;margin:0 0 16px}
+.sheet>.todo{margin:0 0 16px}
+@media (max-width:720px){.sheet{padding:30px 22px;border-radius:18px}.sheet .who{font-size:1.5rem}.sheet>p{font-size:1rem}}
+
+/* print / save as PDF: only the current page's content, on white */
+@media print{
+  :root:root:root{--bg:#fff;--tile:#fff;--ink:#000;--muted:#444;--rule:#bbb;color-scheme:light}
+  @page{margin:.6in .75in}
+  body{font-size:10.5pt}
+  .bar,.banner,footer,.noprint{display:none!important}
+  .page{padding:0}
+  .block{padding:0}
+  .sheet{padding:0;border:0;max-width:none;margin:0}
+  .sheet header{padding-bottom:8pt;margin-bottom:12pt}
+  .sheet .who{font-size:17pt}
+  .sheet .role{font-size:9pt}
+  .sheet>p{font-size:10.5pt;line-height:1.45;margin-bottom:8pt}
+  .sheet>.todo{padding:6pt 10pt;margin-bottom:8pt;font-size:9pt}
+}
+
+/* dual-planned lecture: segment widths follow their minutes (--m) */
+.dual{list-style:none;margin:0;padding:0;display:flex;gap:6px;align-items:stretch}
+.seg{flex:var(--m) 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.seg>div{border-radius:14px;padding:16px 12px;text-align:center;display:grid;align-content:center;gap:2px}
+.seg .stu{flex:1;background:color-mix(in srgb,var(--c1) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--c1) 40%,var(--bg))}
+.seg .me{flex:0 0 auto;background:color-mix(in srgb,var(--c4) 20%,var(--bg));border:1px solid color-mix(in srgb,var(--c4) 45%,var(--bg));font-weight:600;font-size:.88rem}
+.seg .kind{font-style:italic;font-size:.82rem;color:var(--muted);margin:0}
+.seg h3{font-size:1rem;margin:0}
+.seg .min{font-size:.8rem;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:.82rem;color:var(--muted);margin:16px 0 0;padding:0;list-style:none}
+.key li{margin:0;display:flex;align-items:center;gap:8px}
+.key li::before{content:"";width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--c1) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--c1) 40%,var(--bg))}
+.key li.me::before{background:color-mix(in srgb,var(--c4) 20%,var(--bg));border-color:color-mix(in srgb,var(--c4) 45%,var(--bg))}
+.segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.segs .meta{font-size:.8rem;font-weight:600;color:var(--hue);margin:0 0 6px;font-variant-numeric:tabular-nums}
+@media (max-width:720px){
+  .dual{flex-direction:column}
+  .seg{flex:none;flex-direction:row}
+  .seg .stu{flex:1}
+  .seg .me{flex:0 0 38%}
+}
+
+/* teaching demo video */
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--tile)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .todo{position:absolute;inset:18px;margin:0;display:grid;align-content:center;justify-items:center;text-align:center}
+
+/* menu */
+.bar .in{flex-wrap:nowrap;padding-block:10px;gap:16px;max-width:1240px}
+.brand{font-size:1.12rem;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand::before{content:"KA";display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--hue);color:var(--on-hue);font-size:.78rem;font-weight:700;letter-spacing:0;transition:background .3s}
+.nav{display:flex;align-items:center;gap:10px;min-width:0}
+.menu{gap:2px;flex-wrap:nowrap;align-items:center}
+.menu a{display:block;font-size:.86rem;font-weight:500;color:var(--ink);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.menu a:hover{background:var(--tile);color:var(--ink)}
+.menu a.on,.menu a.on:hover{background:var(--hue);color:var(--on-hue);font-weight:600}
+.mode{white-space:nowrap;padding:7px 14px;font-size:.8rem}
+.burger{display:none;font:inherit;font-size:.86rem;font-weight:600;color:var(--on-hue);background:var(--hue);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+.burger:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:1180px){
+  .bar .in{flex-wrap:wrap}
+  .burger{display:block}
+  .nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:12px;padding-block:6px 10px}
+  .bar.open .nav{display:flex}
+  .menu{flex-direction:column;align-items:stretch;gap:4px}
+  .menu a{font-size:1.15rem;font-weight:600;padding:13px 18px;border-radius:14px;background:var(--tile)}
+  .mode{align-self:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.menu a,.brand::before{transition:none}}
+
+.mode{font:inherit;font-size:.76rem;font-weight:600;color:var(--ink);background:var(--tile);border:1px solid var(--rule);border-radius:999px;padding:5px 14px;cursor:pointer}
+.mode:hover{border-color:var(--ink)}
+.mode{white-space:nowrap;padding:7px 14px;font-size:.8rem}
+.mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* phone layout */
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .in{padding-inline:18px}
+  .banner h1,.home .banner h1{font-size:clamp(2rem,9.2vw,2.7rem);max-width:none}
+  .banner p.sub{font-size:1.08rem;max-width:none}
+  .banner{padding-block:44px 42px}
+  .home .banner{padding-block:60px 58px}
+  .page{padding-bottom:72px}
+  .block{padding-block:48px 0}
+  h2{font-size:1.65rem;margin-bottom:16px}
+  .about{text-align:center;justify-items:center}
+  .about .prose{text-align:left}
+  .about h2{text-align:center}
+  .about p{font-size:1.06rem}
+  .avatar{width:148px}
+  .chips{justify-content:center}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .card{padding:24px 20px;border-radius:18px}
+  a.card h3{font-size:1.3rem}
+  .quote{font-size:1.6rem}
+  .step{padding-block:26px}
+  .step .n{font-size:2rem}
+  .step h3,.timeline h3{font-size:1.25rem}
+  .step p,.timeline p{font-size:1.02rem}
+  .timeline li{padding-block:22px}
+  .timeline .t{font-size:1.05rem}
+  .pills{gap:8px}
+  .pills li{padding:7px 14px;font-size:.9rem}
+  .qlist li{font-size:1.02rem;padding:15px 18px}
+  .slides{grid-template-columns:minmax(0,1fr);gap:20px}
+  .delta strong{font-size:2.8rem}
+  /* tables become stacked cards */
+  .scroll{overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:grid;gap:12px}
+  tr{display:block;background:var(--tile);border-radius:18px;padding:18px 20px}
+  td{display:block;border:0;padding:0 0 12px;white-space:normal}
+  td:last-child{padding-bottom:0}
+  td:first-child{white-space:normal;font-size:1.1rem;color:var(--hue)}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+  footer{text-align:center}
+}
+
+.js .page{display:none}
+.js .page.show{display:block}
+
+/* faculty portfolio additions: hero buttons, home intro, sub-page back link, publications, CV */
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 0}
+.btn{display:inline-block;background:var(--on-hue);color:var(--c1);font-weight:600;font-size:1rem;padding:12px 24px;border-radius:999px}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.ghost{background:transparent;color:var(--on-hue);box-shadow:inset 0 0 0 2px var(--on-hue)}
+.cv .btn{background:var(--hue);color:var(--on-hue)}
+.page:not(.home) .btn{background:var(--hue);color:var(--on-hue)}
+.hero-todo{max-width:560px;margin:22px auto 0;color:var(--on-hue);border-color:var(--on-hue);text-align:left}
+.hero-todo::before{color:var(--on-hue)}
+.home-intro{display:grid;grid-template-columns:140px minmax(0,1fr);gap:40px;align-items:center;max-width:760px;margin-inline:auto}
+.home-intro .avatar{width:140px}
+.home-intro p:first-child{font-size:1.3rem;line-height:1.4;font-weight:600;letter-spacing:-.015em}
+.back{margin:22px 0 -40px;font-size:.9rem}
+.back a{color:var(--hue);font-weight:600}
+.pubs{display:grid;gap:14px;padding:0;list-style:none}
+.pubs li{background:var(--tile);border-radius:18px;padding:22px 26px;margin:0;line-height:1.5}
+.pubs .who{color:var(--muted)}
+.pubs .ttl{font-weight:600}
+.pub-links{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:6px;font-weight:600;font-size:.92rem}
+.badge{display:inline-block;margin-top:10px;background:var(--hue);color:var(--on-hue);font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:999px}
+.cv{max-width:820px;margin-inline:auto}
+.cv section{padding-top:44px}
+.cv h2{font-size:1.6rem;border-bottom:2px solid var(--hue);padding-bottom:8px;margin-bottom:6px}
+.cv-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.cv-row .when{color:var(--hue);font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;padding-top:2px}
+.cv-row h3{font-size:1.08rem;margin:0 0 2px}
+.cv-row p{margin:0;color:var(--muted);font-size:.96rem}
+.cv-list li{margin-bottom:9px}
+code{font-size:.9em;background:var(--tile);padding:1px 6px;border-radius:6px}
+@media (max-width:720px){
+  .home-intro{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:20px}
+  .home-intro .chips{justify-content:center}
+  .cv-row{grid-template-columns:minmax(0,1fr);gap:2px}
+  .back{margin-bottom:-24px}
+  .pubs li{padding:18px 20px}
+}
+@media print{.back{display:none}}
+
+@media (max-width:720px){
+  .about{grid-template-columns:minmax(0,1fr);gap:28px}
+  .avatar{width:120px;font-size:2.2rem}
+  .banner{padding-block:60px 8px}
+  .home .banner{padding-block:84px 80px}
+  .block{padding-block:56px 0}
+  .card{padding:26px 22px}
+  .timeline li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:100px minmax(0,1fr) 38px}
+  .menu{gap:2px 16px}
+}
+</style>
+<style>html{margin:0}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Editorial portfolio refresh */
+:root{--bg:#f8f7f3;--tile:#eeeee7;--ink:#202d29;--muted:#65716a;--rule:#d8ddd3;--accent:#285c48;--nav:rgba(248,247,243,.96);--c1:#285c48;--c2:#285c48;--c3:#285c48;--c4:#285c48;--c5:#285c48;--c6:#285c48;--c7:#285c48;--c8:#285c48;--c9:#285c48;color-scheme:light}
+:root[data-theme=dark]{--bg:#17231e;--tile:#223229;--ink:#f3f2e9;--muted:#b5c1b6;--rule:#3e5145;--accent:#b7d9b8;--nav:rgba(23,35,30,.96);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17231e;--tile:#223229;--ink:#f3f2e9;--muted:#b5c1b6;--rule:#3e5145;--accent:#b7d9b8;--nav:rgba(23,35,30,.96);color-scheme:dark}}
+body{font-size:16px;line-height:1.7}.in{max-width:1180px;padding-inline:32px}h1,h2,.quote,.sheet .who{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.15}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.bar{top:0}.bar .in{max-width:1440px;padding-block:18px;gap:22px}.brand{font-size:.96rem}.brand::before{border-radius:50%;width:36px;height:36px;background:var(--ink);color:var(--bg);font-family:Georgia,serif}.menu li{margin:0}.menu a{font-size:.75rem;padding:8px 10px;color:var(--muted);border-radius:4px}.menu a.on,.menu a.on:hover{color:var(--accent);background:var(--tile)}.mode{font-size:.7rem;border-radius:4px;background:transparent;padding:7px 10px}.burger{border-radius:4px;background:var(--ink);color:var(--bg)}
+.banner,.home .banner{background:transparent;color:var(--ink);text-align:left;padding-block:76px 60px;border-bottom:1px solid var(--rule)}.banner .kicker,.home .banner .kicker{color:var(--accent);opacity:1;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:24px}.banner h1{margin:0;max-width:21ch;font-size:clamp(2.8rem,6vw,5rem);line-height:1.08}.banner p.sub,.home .banner p.sub{color:var(--muted);opacity:1;margin:24px 0 0;font-size:1.1rem;max-width:52ch;line-height:1.65}.home .banner{padding-block:64px 70px}.hero-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:center}.home .banner h1{font-size:clamp(3.6rem,7.2vw,6.5rem);max-width:11ch;line-height:1.04}.hero-portrait{margin:0;position:relative;padding:0 0 24px 24px}.hero-portrait::before{content:'';position:absolute;inset:28px 24px 0 0;background:#dce2d5;border-radius:160px 160px 8px 8px}.hero-portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:160px 160px 8px 8px;filter:saturate(.8)}.hero-portrait figcaption{position:relative;margin-top:18px;font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}.hero-caption{font-size:.75rem;color:var(--muted);margin-top:30px}.cta{justify-content:flex-start;margin-top:32px;gap:12px}.btn,.cv .btn,.page:not(.home) .btn{background:var(--ink);color:var(--bg);border-radius:5px;padding:13px 22px;font-size:.85rem}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.home-intro{max-width:none;grid-template-columns:190px 1fr;gap:70px;align-items:start}.home-intro .avatar{display:none}.intro-label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-top:8px}.home-intro .prose{max-width:740px;margin:0}.home-intro p:first-child{font-family:Georgia,serif;font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:400;line-height:1.4}.chips li,.chips li:nth-child(n){background:transparent;border:1px solid var(--rule);color:var(--muted);font-size:.7rem;padding:5px 12px;font-weight:400;border-radius:4px}.home-intro .prose>p:last-child{font-size:.85rem;margin-top:24px}.block{padding-top:70px}.page{padding-bottom:88px}.grid{gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.card,.pubs li{border-radius:8px;padding:30px;background:var(--tile)}.grid>a.card{background:transparent;border:1px solid var(--rule);color:var(--ink);transition:background .2s,transform .2s}.grid>a.card:hover{background:var(--tile);transform:translateY(-3px)}a.card h3{color:var(--ink);font-size:1.3rem;margin-bottom:14px}a.card p{color:var(--muted);font-size:.9rem;opacity:1}a.card .go{color:var(--accent);font-size:.8rem;margin-top:26px}.portfolio-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}.portfolio-heading h2{margin:0}.portfolio-heading span{font-size:.72rem;color:var(--muted)}.home .grid{counter-reset:portfolio}.home .grid>a.card::before{counter-increment:portfolio;content:'0' counter(portfolio);display:block;color:var(--muted);font-size:.68rem;letter-spacing:.1em;margin-bottom:26px}.home .quote{max-width:30ch;color:var(--ink);padding-top:50px;border-top:1px solid var(--rule);font-size:clamp(1.8rem,3.7vw,3rem);line-height:1.25}.quote small{font-family:var(--font);font-size:.78rem;letter-spacing:0}.avatar{box-shadow:none;border-radius:8px}.about{max-width:1000px;gap:70px}.about p{font-size:1.08rem}.sheet{border-radius:8px;border-top:3px solid var(--accent)}.sheet .who{font-size:2.4rem}.sheet .doc,.step .n,.timeline .t,th,.delta strong,.count strong,.act .meta,.cv-row .when{color:var(--accent)}.todo{border:1px dashed var(--rule);background:var(--tile);border-radius:6px;font-size:.85rem}.todo::before{color:var(--muted);content:'Draft · author input needed'}.qlist li,.pills li,.slides img{border-radius:6px}.badge{background:var(--ink);color:var(--bg);border-radius:4px}.back a{color:var(--accent)}.cv h2{border-color:var(--rule)}footer{background:var(--tile);font-size:.7rem;padding-block:30px;line-height:2}video{max-width:100%;border-radius:8px}
+@media(max-width:1180px){.bar .in{padding-block:14px}.menu a{font-size:1rem;padding:12px}.nav{padding-top:10px}.hero-layout{gap:40px}}
+@media(max-width:720px){.in,.bar .in{padding-inline:22px}.hero-layout{grid-template-columns:1fr;gap:36px}.home .banner{padding-block:42px}.home .banner h1{font-size:clamp(3.4rem,14vw,5rem);max-width:11ch}.banner{padding-block:44px 38px}.banner h1{font-size:2.8rem}.hero-portrait{max-width:340px;width:100%;justify-self:center}.hero-portrait img{aspect-ratio:5/4;border-radius:130px 130px 6px 6px}.hero-portrait::before{border-radius:130px 130px 6px 6px}.home-intro{grid-template-columns:1fr;gap:16px;text-align:left;justify-items:start}.home-intro .chips{justify-content:flex-start}.home-intro p:first-child{font-size:1.65rem}.home-intro .prose{width:100%}.block{padding-top:44px}.portfolio-heading{display:block}.portfolio-heading span{display:block;margin-top:8px}.card{padding:25px}.home .grid>a.card::before{margin-bottom:18px}.about{gap:28px}.page{padding-bottom:56px}.home .quote{padding-top:34px}.sheet{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){a.card{transition:none!important;transform:none!important}}
+@media print{.hero-portrait{display:none}.banner,.home .banner{display:none}.card{break-inside:avoid}}
+</style>
+<meta name="description" content="Kofi Ampomah's teaching portfolio: philosophy, course design, classroom practice, and research at The University of Alabama.">
+<style id="readability-refresh">
+/* Clear, modern typography across every portfolio section. */
+:root{--muted:#4d5d54;--rule:#cbd3ca;--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root[data-theme=dark]{--muted:#c5d0c6;--rule:#516457}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--muted:#c5d0c6;--rule:#516457}}
+body{font-size:18px;line-height:1.75;letter-spacing:0}
+h1,h2,h3,.quote,.sheet .who{font-family:var(--font);font-weight:600;letter-spacing:-.035em}
+h1,h2,h3{overflow-wrap:break-word}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.2}
+h3{line-height:1.35}
+.banner h1{font-size:clamp(2.5rem,5.2vw,4.5rem);line-height:1.12;max-width:23ch}
+.home .banner h1{font-size:clamp(3.5rem,6.8vw,6rem);line-height:1.08;letter-spacing:-.055em}
+.banner .kicker,.home .banner .kicker{font-size:.9rem;letter-spacing:.08em;margin-bottom:20px}
+.banner p.sub,.home .banner p.sub{font-size:1.2rem;line-height:1.65;max-width:54ch}
+.hero-caption,.hero-portrait figcaption{font-size:.9rem;line-height:1.6;letter-spacing:0;text-transform:none}
+.brand{font-size:1.05rem}.brand::before{font-family:var(--font)}
+.menu a{font-size:.875rem;padding:10px 11px;font-weight:600}
+.menu a.on,.menu a.on:hover{background:var(--ink);color:var(--bg)}
+.mode,.burger{font-size:.875rem;min-height:44px;padding:10px 14px}
+.btn,.cv .btn,.page:not(.home) .btn{font-size:1rem;font-weight:600;min-height:48px;padding:13px 22px;border-radius:8px}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.intro-label{font-size:.9rem;letter-spacing:.06em;line-height:1.6}
+.home-intro p:first-child{font-family:var(--font);font-size:clamp(1.35rem,2.3vw,1.85rem);font-weight:500;line-height:1.6;letter-spacing:-.025em}
+.home-intro .prose>p:last-child{font-size:1rem}
+.chips li,.chips li:nth-child(n){font-size:.875rem;color:var(--ink);padding:6px 12px;line-height:1.5}
+.portfolio-heading span{font-size:1rem}
+.grid>a.card{border-radius:12px;border-color:var(--rule)}
+a.card h3{font-size:1.4rem;line-height:1.3}
+a.card p{font-size:1rem;line-height:1.75;opacity:1}
+a.card .go{font-size:1rem;line-height:1.5;display:inline-flex;align-items:center;min-height:44px;margin-top:18px;text-decoration:underline;text-underline-offset:5px}
+.home .grid>a.card::before{font-size:.875rem;font-weight:600;color:var(--accent);margin-bottom:20px}
+.prose{max-width:720px}.about p,.step p,.timeline p{font-size:1.125rem;line-height:1.75}
+.note,.todo,.act .meta,.slides figcaption,.delta,.count,.back,.sheet .role,.sheet .doc,.pub-links,.cv-row .when{font-size:.95rem;line-height:1.65}
+.todo{color:var(--ink);padding:18px 20px}.todo::before{font-size:.8rem;color:var(--accent);letter-spacing:.05em}
+.sheet>p{font-size:1.1rem;line-height:1.8}.sheet .who{font-size:2rem}
+table{font-size:1rem;line-height:1.7}th{font-size:.875rem}.bar-row{font-size:1rem}.badge{font-size:.85rem}
+.cv-row h3{font-size:1.15rem}.cv-row p{font-size:1rem}.quote small{font-size:1rem;line-height:1.65}
+footer{font-size:.9rem;line-height:1.9}
+a.card p,.contact p{overflow-wrap:anywhere}
+@media(min-width:1181px){.bar .in{gap:12px;padding-inline:24px}.nav{gap:12px}.menu{gap:0}.menu a{padding-inline:9px}}
+@media(max-width:1180px){.menu a{font-size:1rem;min-height:48px;padding:12px 16px}}
+@media(max-width:720px){body{font-size:17px}.home .banner h1{font-size:clamp(3rem,12vw,4.5rem)}.banner h1{font-size:clamp(2rem,8vw,3rem)}.banner p.sub,.home .banner p.sub{font-size:1.1rem}.banner .kicker,.home .banner .kicker{font-size:.8rem;letter-spacing:.06em}.home-intro p:first-child{font-size:1.35rem}.about p,.step p,.timeline p{font-size:1.05rem}.home .quote{font-size:1.7rem;line-height:1.45}.cta .btn{flex:1;text-align:center;min-width:140px}.portfolio-heading span{margin-top:12px}.sheet>p{font-size:1.05rem}.bar-row{grid-template-columns:95px minmax(0,1fr) 38px;font-size:.9rem}td[data-label]::before{font-size:.8rem}footer{text-align:left}}
+@media print{body{font-size:10.5pt}.sheet>p{font-size:10.5pt}.note,.sheet .role{font-size:9pt}}
+</style>
+<style>.hero-welcome{max-width:46ch;margin:20px 0 0;color:var(--muted);font-size:1.05rem;line-height:1.75}.act.soon{border-style:solid}.dual{flex-wrap:wrap}</style>
+<style id="portfolio-organization">
+.skip-link{position:fixed;left:20px;top:-100px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:6px}.skip-link:focus{top:12px}#main-content:focus{outline:none}.section-intro{max-width:720px;margin-bottom:30px}.section-intro p{color:var(--muted);margin:0}.section-trail{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:24px;margin-top:48px}.section-trail a{font-size:1rem;font-weight:600;min-height:44px;display:flex;align-items:center}.back{margin-top:28px}.act.soon::before{content:'Planned activity';display:inline-block;font-size:.8rem;font-weight:600;padding:3px 9px;margin-bottom:14px;border:1px solid var(--rule);border-radius:4px;color:var(--muted)}@media print{.skip-link,.section-trail{display:none}}
+</style>
+<style>.video video{display:block;width:100%;height:auto;max-height:75vh;background:#101813;border:1px solid var(--rule);border-radius:12px}.video-download{margin-top:14px}</style>
+<style id="reference-class-plan">
+.dual{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch;border:1px solid #6492a3;border-radius:10px;overflow:hidden;margin-top:28px}
+.dual .seg{display:flex;flex-direction:column;gap:0;margin:0;border-right:1px solid #6492a3;min-height:245px;background:#bee6f4;color:#173c4b}.dual .seg:last-child{border-right:0}
+.dual .seg>div{border:0;border-radius:0;padding:22px 14px}.dual .seg .stu{background:#bee6f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:1}.dual .seg .me{background:#b5e0bc;color:#173f27;border-top:1px solid #6492a3;flex:0 0 76px;display:grid;place-items:center;font-size:1rem;font-weight:600}
+.dual .seg .kind{color:#244e5d;font-size:.9rem;font-style:italic}.dual .seg h3{font-size:1.05rem;line-height:1.5;font-weight:600;color:#173c4b;letter-spacing:-.02em}.dual .seg .min{color:#244e5d;font-size:.95rem}.key{font-size:.95rem;gap:14px 24px}.key li::before{background:#bee6f4;border-color:#6492a3}.key li.me::before{background:#b5e0bc;border-color:#6492a3}.timing-note{max-width:760px;margin:18px auto 0}
+@media(max-width:720px){.dual{grid-template-columns:1fr;border-radius:8px}.dual .seg{min-height:130px;border-right:0;border-bottom:1px solid #6492a3;flex-direction:row}.dual .seg:last-child{border-bottom:0}.dual .seg .me{flex:0 0 34%;border-top:0;border-left:1px solid #6492a3;padding:16px 10px}.dual .seg>div{padding:18px}.dual .seg .stu{gap:5px}}
+</style>
+<style id="video-playback-fix">.video{position:relative;aspect-ratio:auto;overflow:visible;background:#101813;border-radius:12px}.video video{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:none;aspect-ratio:139/90;object-fit:contain;background:#101813}.video-download a{display:inline-block;padding-block:8px}</style>
+
+<style id="lively-portfolio">
+.home .banner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 55%),radial-gradient(ellipse at 0% 95%,color-mix(in srgb,#d4ab70 14%,transparent),transparent 55%)}
+.hero-layout{position:relative}.hero-portrait{transform:rotate(2deg)}.hero-portrait img{box-shadow:0 24px 65px #10261920;filter:none;border:5px solid var(--bg)}.hero-portrait::before{background:color-mix(in srgb,var(--accent) 22%,var(--bg));transform:rotate(-6deg)}.hero-portrait figcaption{transform:rotate(-2deg);font-weight:500}.hero-caption{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--rule);padding:8px 13px;border-radius:999px;font-size:.85rem;background:var(--bg)}.hero-caption::before{content:'';width:8px;height:8px;flex-shrink:0;background:var(--accent);border-radius:50%}
+.home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.home .grid>a.card{background:color-mix(in srgb,var(--card-tint,#7fa88a) 12%,var(--bg));border-radius:20px;border-color:color-mix(in srgb,var(--card-tint,#7fa88a) 40%,var(--rule));padding:30px;position:relative;overflow:hidden;isolation:isolate;min-height:280px}.home .grid>a.card:first-child{grid-column:span 2;--card-tint:#79a589}.home .grid>a.card:nth-child(2){--card-tint:#d6ac61}.home .grid>a.card:nth-child(3){--card-tint:#7ea7cf}.home .grid>a.card:nth-child(4){--card-tint:#aa94c9}.home .grid>a.card:nth-child(5){--card-tint:#ca9a84}.home .grid>a.card:last-child{grid-column:span 2;--card-tint:#7aa99f}.home .grid>a.card::before{display:none}.home .grid>a.card::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(280px circle at var(--pointer-x,50%) var(--pointer-y,0%),color-mix(in srgb,var(--card-tint,#7fa88a) 21%,transparent),transparent);opacity:0;transition:opacity .25s}.home .grid>a.card:hover::after,.home .grid>a.card:focus-visible::after{opacity:1}.home .grid>a.card:hover{background:color-mix(in srgb,var(--card-tint,#7fa88a) 16%,var(--bg));box-shadow:0 14px 35px #1026190d}.home .grid>a.card p{max-width:49ch}.home .grid>a.card h3{font-size:1.5rem}.portfolio-icon{width:46px;height:46px;border:1px solid color-mix(in srgb,var(--card-tint,#7fa88a) 55%,var(--rule));border-radius:13px;display:grid;place-items:center;margin-bottom:24px;background:var(--bg);color:var(--accent)}.portfolio-icon svg{width:24px;height:24px}.home .grid>a.card .go{gap:6px;text-decoration:none}.home .grid>a.card:hover .go{text-decoration:underline;text-underline-offset:5px}.featured-recording{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 30px;background:var(--ink);color:var(--bg);border-radius:18px}.featured-recording .feature-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:5px}.featured-recording h3{font-size:1.35rem;margin:0;color:inherit}.featured-recording p{margin:7px 0 0;font-size:1rem;opacity:.9}.featured-recording a{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:12px 18px;border:1px solid currentColor;border-radius:9px;color:inherit;font-size:1rem;font-weight:600;min-height:48px}.reading-progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}.chips li{transition:background .2s,transform .2s}.chips li:hover{background:var(--tile);transform:translateY(-2px)}.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px #10261918}.slides img{transition:transform .25s}.slides figure:hover img{transform:translateY(-3px)}
+@media(max-width:900px){.home .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home .grid>a.card:first-child,.home .grid>a.card:last-child{grid-column:span 1}.featured-recording{align-items:flex-start;flex-direction:column;gap:20px}}
+@media(max-width:600px){.home .grid{grid-template-columns:1fr}.home .grid>a.card{min-height:0;padding:25px}.hero-portrait{transform:none}.hero-portrait figcaption{transform:none}.featured-recording{padding:25px}.featured-recording a{white-space:normal}.hero-caption{font-size:.8rem;flex-wrap:wrap}.portfolio-icon{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.chips li,.btn,.slides img,.home .grid>a.card::after{transition:none!important;transform:none!important}}
+@media print{.reading-progress,.featured-recording{display:none}.home .grid>a.card{box-shadow:none}}
+</style>
+<style id="portfolio-discovery">
+.portfolio-search{margin:0 0 28px;padding:20px 24px;border:1px solid var(--rule);border-radius:14px;background:var(--bg)}.portfolio-search label{display:block;font-weight:600;font-size:1rem;margin-bottom:10px}.search-controls{display:flex;gap:10px}.search-controls input{flex:1;min-width:0;width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink)}.search-controls button,.activity-filter{font:inherit;font-size:.95rem;min-height:44px;padding:10px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.search-controls button:hover,.activity-filter:hover{background:var(--tile)}.search-results{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.search-results a{display:block;padding:14px 16px;background:var(--tile);border-radius:8px;color:var(--ink)}.search-results strong{display:block;color:var(--accent)}.search-results span{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}.search-status{font-size:.9rem;color:var(--muted);margin-top:10px}.activity-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.activity-filter[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.activity-status{font-size:.95rem;color:var(--muted);margin-bottom:24px}.work-previews{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}.work-preview{display:block;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--tile);color:var(--ink)}.work-preview:hover{text-decoration:none}.work-preview img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#e9edf0;padding:14px;transition:transform .25s}.work-preview:hover img{transform:scale(1.02)}.work-preview .preview-copy{padding:22px;display:block}.work-preview strong{display:block;font-size:1.15rem}.work-preview .preview-description{font-size:1rem;display:block;margin-top:6px;color:var(--muted)}.work-preview .preview-action{display:block;margin-top:14px;color:var(--accent);font-weight:600;font-size:.95rem}.search-controls input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:650px){.work-previews{grid-template-columns:1fr}.portfolio-search{padding:18px}.search-controls button{padding-inline:12px}}@media(prefers-reduced-motion:reduce){.work-preview img{transition:none;transform:none!important}}@media print{.portfolio-search,.activity-filters,.activity-status{display:none}}
+</style>
+<style id="html-lecture-preview">.lecture-html-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:210px;padding:20px 14px;background:var(--tile);align-items:stretch}.lecture-html-preview>span{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;background:#bee6f4;color:#173c4b;border:1px solid #6492a3;padding:12px 5px;font-size:.75rem;font-weight:600}.lecture-html-preview small{font-size:.7rem;font-weight:400}.lecture-html-preview b{display:block;background:#b5e0bc;color:#173f27;padding:10px 2px;font-size:.7rem;margin-top:auto}@media(max-width:400px){.lecture-html-preview{padding:12px 5px}.lecture-html-preview>span{font-size:.65rem}.lecture-html-preview small,.lecture-html-preview b{font-size:.6rem}}</style>
+<style id="application-refresh">
+/* Application-focused portfolio sections */
+.home .banner h1{font-size:clamp(2.5rem,4.5vw,4.3rem);max-width:19ch;line-height:1.12}
+.application-overview{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:48px;padding:32px;border:1px solid var(--rule);border-radius:18px;background:var(--tile)}
+.application-overview h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:16px}.application-overview p{color:var(--muted)}
+.application-links{list-style:none;padding:0;margin:0;align-self:center}.application-links li{margin:0}.application-links a{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.subject-status{font-size:.9rem;color:var(--accent);font-weight:600}.subject-grid .card p:last-child{margin-bottom:0}
+.practice-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:30px;border:1px solid var(--rule);border-radius:12px;margin-bottom:16px}.practice-panel p{font-size:1rem;color:var(--muted)}
+#teaching-experience{scroll-margin-top:150px}
+.hero-layout>*,.work-previews>*,.subject-grid>*,.practice-panel>*{min-width:0}.work-previews{grid-template-columns:repeat(2,minmax(0,1fr))}.work-preview{min-width:0}.lecture-html-preview{min-width:0}.lecture-html-preview>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:720px){.work-previews{grid-template-columns:minmax(0,1fr)}.bar .in{width:100%;min-width:0}.burger{display:block;margin-left:auto}.nav{display:none}.bar.open .nav{display:flex}}
+@media(max-width:720px){.application-overview,.subject-grid,.practice-panel{grid-template-columns:1fr}.application-overview{padding:24px;gap:16px}.practice-panel{padding:24px;gap:20px}}
+@media print{.application-overview{display:none}.subject-grid,.practice-panel{display:block}}
+</style>
+<style id="refined-motion">
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.btn,.featured-recording a,.work-preview,.application-links a{transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),background-color .25s,border-color .25s}
+.btn:active,.featured-recording a:active{transform:scale(.98)}
+.menu a{transition:background-color .22s,color .22s}
+.application-links a span{transition:transform .3s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+.work-preview:hover{transform:translateY(-3px);box-shadow:0 12px 30px #10261912}
+.featured-recording a:hover{transform:translateY(-2px);box-shadow:0 5px 18px #00000012}
+.application-links a:hover span{transform:translateX(4px)}
+.home .grid>a.card{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),background-color .3s}
+.home .grid>a.card:hover{transform:translateY(-4px)}
+}
+@keyframes menu-entrance{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@media(max-width:1180px){.bar.open .nav{animation:menu-entrance .24s var(--ease-out)}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.btn:hover,.btn:active,.work-preview:hover,.featured-recording a:hover,.featured-recording a:active,.chips li:hover,.slides figure:hover img,.home .grid>a.card:hover{transform:none!important}
+.application-links a:hover span{transform:none}
+}
+</style>
+<style id="bento-home">
+/* Home "at a glance" bento grid: 4 columns, tiles of different sizes */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(170px,auto);gap:16px;margin-top:56px}
+.bento-heading{grid-column:1/-1;margin:0 0 6px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:26px;border:1px solid var(--rule);border-radius:20px;background:var(--tile);color:var(--ink);overflow:hidden;transition:transform .4s var(--ease-out,ease),box-shadow .4s var(--ease-out,ease),border-color .25s}
+.tile:hover{text-decoration:none;border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
+.tile b{font-size:1.3rem;font-weight:600;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.t-label{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.t-go{margin-top:auto;font-size:.95rem;font-weight:600;color:var(--accent)}
+.t-quote{grid-column:span 2;grid-row:span 2;padding:34px;background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.t-big{font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:500;line-height:1.5;letter-spacing:-.025em;margin:6px 0 4px}
+.t-quote .chips{margin:6px 0 18px}
+.t-stat strong{font-size:clamp(3.2rem,5vw,4.4rem);font-weight:600;line-height:1;letter-spacing:-.05em;color:var(--accent)}
+.t-stat span:not(.t-go){color:var(--muted);font-size:1rem;line-height:1.5}
+.t-video{grid-column:span 2;padding:0;background:#101813;color:#fff;border-color:#101813;min-height:200px}
+.t-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .3s,transform .6s var(--ease-out,ease)}
+.t-video::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d1511e6,#0d151100 65%)}
+.t-play{position:absolute;z-index:1;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;background:#ffffffeb;color:#17231e;box-shadow:0 8px 28px #0006;transition:transform .3s var(--ease-out,ease)}
+.t-play svg{width:26px;height:26px;margin-left:3px}
+.t-caption{position:relative;z-index:1;margin-top:auto;padding:22px 24px;display:flex;flex-direction:column;gap:4px}
+.t-caption .t-label{color:#cfe6d2}
+.t-course{grid-column:span 2}
+.t-cv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t-cv .t-label,.t-cv .t-go{color:inherit;opacity:.8}
+@media(hover:hover) and (pointer:fine){
+  .tile:hover{transform:translateY(-4px);box-shadow:0 14px 34px #1026191a}
+  .t-video:hover video{opacity:.88;transform:scale(1.03)}
+  .t-video:hover .t-play{transform:scale(1.08)}
+}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-quote{grid-row:auto}}
+@media(max-width:560px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:12px;margin-top:36px}.tile,.t-quote{grid-column:1/-1;padding:24px}.t-stat{grid-column:span 1;padding:20px}.t-video{min-height:210px;padding:0}.t-stat strong{font-size:2.8rem}.t-stat span:not(.t-go){font-size:.92rem}}
+.t-quote .chips{justify-content:flex-start}
+@media(prefers-reduced-motion:reduce){.tile,.t-video video,.t-play{transition:none!important;transform:none!important}}
+@media print{.bento{display:none}}
+/* Polish: both Teaching preview cards get the same preview height */
+.work-preview img,.lecture-html-preview{aspect-ratio:4/3;height:auto}
+.lecture-html-preview{align-content:center;background:#e9edf0}
+/* Polish: align text blocks to the same left edge as page headings */
+.block.prose,p.prose,.about{margin-left:0}
+/* Polish: hub pages with exactly 4 cards use a 2x2 grid instead of 3 + 1 */
+.page:not(.home) .grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.page:not(.home) .grid:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+/* Explore grid: the 6th card fills its row instead of leaving a gap */
+.home .grid>a.card:last-child{grid-column:1/-1;min-height:0}
+@media(max-width:900px){.home .grid>a.card:last-child{grid-column:1/-1}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&display=swap">
+<style id="bold-2026">
+/* Bold color & motion layer (2026-11-29): animated mesh-gradient hero, Bricolage Grotesque display type,
+   topic marquee, colorful bento and explore cards, pill buttons, lift-on-hover.
+   Screen only (print unchanged). All motion stops under prefers-reduced-motion. */
+@media screen{
+:root{--bg:#f7f7f2;--tile:#ffffff;--ink:#0e1111;--muted:#545b5a;--rule:#e3e4dc;--accent:#0f766e;--nav:rgba(255,255,255,.75);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lime:#d9f99d;--sky:#bae6fd;--violet:#ddd6fe;--peach:#fed7aa;--pink:#fbcfe8;--mint:#a7f3d0;
+  --mesh:radial-gradient(at 12% 18%,#34d399 0,transparent 48%),radial-gradient(at 88% 8%,#22d3ee 0,transparent 46%),radial-gradient(at 78% 92%,#6366f1 0,transparent 52%),radial-gradient(at 8% 96%,#a855f7 0,transparent 46%),radial-gradient(at 50% 50%,#0d9488 0,transparent 70%),#0f3d3a;
+  --tile-ink:#0e1111;color-scheme:light}
+:root[data-theme=dark]{--bg:#0a0b10;--tile:#13151c;--ink:#f3f4f6;--muted:#a3a8b3;--rule:#262a35;--accent:#5eead4;--nav:rgba(19,21,28,.72);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0b10;--tile:#13151c;--ink:#f3f4f6;--muted:#a3a8b3;--rule:#262a35;--accent:#5eead4;--nav:rgba(19,21,28,.72);color-scheme:dark}}
+
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.7}
+h1,h2,h3,.quote,.sheet .who,.home .banner h1,.brand{font-family:var(--display);letter-spacing:-.03em}
+h1{font-weight:800}h2{font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}h3{font-weight:700;letter-spacing:-.02em}
+::selection{background:#a7f3d0;color:#0e1111}
+@keyframes mesh{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(2deg) translateY(-10px)}}
+
+/* Floating pill nav */
+.bar{background:transparent;border:0;padding:12px 14px 0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.bar .in{pointer-events:auto;max-width:1180px;padding:8px 8px 8px 18px;border:1px solid var(--rule);border-radius:999px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 10px 30px -14px #0000002e}
+.brand{font-size:1.15rem;font-weight:800;color:var(--ink)}
+.brand::before{display:none!important}
+.menu a{font-size:.84rem;font-weight:500;color:var(--muted);padding:8px 13px;border-radius:999px;background:transparent}
+.menu a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.menu a.on,.menu a.on:hover{color:#fff;background:var(--mesh);background-size:180% 180%;box-shadow:none}
+.mode{font-family:var(--font);font-size:.8rem;font-weight:600;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:8px 15px}
+.burger{border-radius:999px;background:var(--ink);color:var(--bg)}
+.reading-progress{background:linear-gradient(90deg,#34d399,#22d3ee,#6366f1,#a855f7)!important;height:4px!important}
+
+/* Banners: rounded gradient panels */
+.banner{position:relative;isolation:isolate;overflow:hidden;text-align:left;margin:16px 14px 0;border-radius:32px;padding-block:72px 64px;background:var(--mesh)!important;background-size:180% 180%!important;color:#fff;border:0;animation:mesh 22s ease-in-out infinite alternate}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#00000014,#0000004d)}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.banner .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff!important;opacity:1;background:#ffffff26;border:1px solid #ffffff40;padding:6px 14px;border-radius:999px;margin:0 0 22px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.banner h1{font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:.98;max-width:18ch;margin:0;color:#fff;text-wrap:balance}
+.banner p.sub{font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.5;color:#ffffffde!important;opacity:1;max-width:56ch;margin:20px 0 0}
+
+/* Home hero */
+.home .banner{padding-block:96px 88px;border-radius:36px}
+.home .banner h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:.94;letter-spacing:-.045em;max-width:14ch}
+.home .banner h1 em{font-style:normal;background:linear-gradient(90deg,#d9f99d,#a7f3d0,#bae6fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home .banner p.sub{color:#fff!important;font-weight:600;font-size:1.1rem}
+.hero-welcome{color:#ffffffd9!important;font-size:1.06rem;max-width:50ch}
+.home .banner .btn{background:#fff;color:#0e1111;border-radius:999px}
+.home .banner .btn.ghost{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffa6}
+.hero-caption{background:#ffffff1f!important;border:1px solid #ffffff40!important;color:#fff!important;border-radius:999px}
+.hero-caption::before{background:#d9f99d!important;box-shadow:0 0 0 4px #d9f99d40!important}
+.hero-portrait figcaption{transform:none!important;color:#ffffffcc;text-align:center;font-size:.8rem;margin-top:22px}
+.hero-portrait{padding:0;transform:none!important;animation:none}
+.hero-portrait::before{display:none!important}
+.hero-portrait img{border-radius:28px!important;border:6px solid #fff!important;box-shadow:0 30px 70px -20px #000a!important;filter:none!important;aspect-ratio:4/5}
+
+/* Topic marquee */
+.marquee{overflow:hidden;margin:18px 14px 0;border-radius:999px;background:var(--ink);color:var(--bg);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
+.marquee span{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.marquee span::after{content:"✦";color:#34d399;font-size:.9rem}
+
+/* Buttons */
+.btn,.cv .btn,.page:not(.home) .btn{font-family:var(--font);font-weight:600;font-size:.95rem;border-radius:999px;min-height:48px;padding:12px 24px;background:var(--ink);color:var(--bg);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 26px -10px #0006;opacity:1}
+
+/* Bento: colorful tiles */
+.bento{gap:14px;margin-top:64px}
+.bento-heading{font-size:clamp(2rem,4vw,3.2rem)}
+.tile{border:0!important;border-radius:28px!important;padding:30px;background:var(--c,var(--tile))!important;color:var(--tile-ink)!important;box-shadow:none!important}
+.tile .t-label{color:var(--tile-ink);opacity:.7;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tile .t-go{color:var(--tile-ink);font-weight:700}
+.tile b{font-family:var(--display);font-weight:800;font-size:1.6rem}
+.t-quote{--c:var(--lime)}
+.bento>.t-stat:nth-child(3){--c:var(--sky)}
+.bento>.t-stat:nth-child(4){--c:var(--violet)}
+.t-course{--c:var(--peach)}
+.t-mail{--c:var(--pink)}
+.t-cv{background:var(--mesh)!important;background-size:200% 200%!important;color:#fff!important}
+.t-cv .t-label,.t-cv .t-go,.t-cv b{color:#fff!important;opacity:1}
+.t-big{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.2;letter-spacing:-.025em;color:var(--tile-ink)}
+.t-stat strong{font-family:var(--display);font-weight:800;font-size:clamp(4rem,7vw,6rem);letter-spacing:-.06em;color:var(--tile-ink);line-height:.9}
+.t-stat span:not(.t-go){color:var(--tile-ink);opacity:.75}
+.t-video{background:#000!important;color:#fff!important}
+.t-video .t-label,.t-video b{color:#fff!important}
+.t-play{background:#fff;color:#0e1111;width:64px;height:64px;margin:0;top:22px;left:auto;right:22px}
+.t-video{min-height:240px}
+.tile .chips li{border-radius:999px;background:#ffffff8c;border:0;color:var(--tile-ink);font-weight:600;font-size:.82rem;padding:6px 13px}
+@media(hover:hover) and (pointer:fine){.tile{transition:transform .45s cubic-bezier(.22,1,.36,1)}.tile:hover{transform:translateY(-6px) rotate(-.6deg)!important}}
+
+/* Explore cards: colored, with icons */
+.home .grid{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.home .grid>a.card,.home .grid>a.card:first-child,.home .grid>a.card:last-child{grid-column:auto;min-height:0;padding:30px;border:0;border-radius:28px;background:color-mix(in srgb,var(--c) 55%,var(--bg));box-shadow:none}
+.home .grid>a.card:nth-child(1){--c:var(--lime)}.home .grid>a.card:nth-child(2){--c:var(--sky)}.home .grid>a.card:nth-child(3){--c:var(--violet)}
+.home .grid>a.card:nth-child(4){--c:var(--peach)}.home .grid>a.card:nth-child(5){--c:var(--mint)}.home .grid>a.card:nth-child(6){--c:var(--pink)}
+.home .grid>a.card::before,.home .grid>a.card::after{display:none!important}
+.home .grid>a.card:hover{background:var(--c);transform:translateY(-6px)}
+.home .grid>a.card h3{font-size:1.5rem;font-weight:800;margin:0 0 6px}
+.home .grid>a.card p{font-size:.97rem;color:var(--muted)}
+.home .grid>a.card .go{font-weight:700;color:var(--ink)}
+.portfolio-icon{display:grid!important;width:52px;height:52px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);margin-bottom:22px}
+.portfolio-heading{align-items:end}
+.portfolio-heading h2{font-size:clamp(2rem,4vw,3.2rem)}
+
+/* Pull quote */
+.quote{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.02;letter-spacing:-.04em;text-align:left;max-width:20ch;margin:0;background:linear-gradient(90deg,#0d9488,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .quote{background-image:linear-gradient(90deg,#5eead4,#a5b4fc,#d8b4fe)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .quote{background-image:linear-gradient(90deg,#5eead4,#a5b4fc,#d8b4fe)}}
+.quote small{-webkit-text-fill-color:var(--muted);color:var(--muted);font-family:var(--font);font-weight:500;font-size:.95rem;letter-spacing:0;margin:18px 0 0}
+
+/* Inner pages */
+.card,.act,.work-preview,.practice-panel,.search,.portfolio-search,.sheet{border-radius:24px!important;background:var(--tile);border:1px solid var(--rule);box-shadow:0 1px 2px #0000000a}
+.card,.act,.work-preview{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+@media(hover:hover) and (pointer:fine){.card:hover,.act:hover,.work-preview:hover{transform:translateY(-5px);box-shadow:0 22px 44px -22px #0000004d;border-color:var(--rule)}}
+.card h3,.act h3,.work-preview h3{font-family:var(--display)!important;font-weight:700;font-size:1.35rem}
+.meta,.act .meta{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.when,.cv-row .when{font-weight:700;color:var(--accent)}
+.go{font-weight:700;color:var(--accent)}
+.back a{display:inline-flex;align-items:center;font-weight:600;font-size:.88rem;color:var(--ink);background:var(--tile);border:1px solid var(--rule);padding:8px 16px;border-radius:999px}
+.back a:hover{text-decoration:none;background:var(--ink);color:var(--bg)}
+.sheet{border-top:0}
+.sheet .doc{color:var(--accent)}
+.sheet .who{font-weight:800}
+.chips li{border-radius:999px}
+input[type=search],input[type=text]{font-family:var(--font);border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding-inline:18px}
+input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.search button,.portfolio-search button{border-radius:999px}
+.filters button,.filter button,[data-filter]{border-radius:999px!important}
+
+/* Dark mode: tinted tiles instead of pastels */
+:root[data-theme=dark] .tile:not(.t-video):not(.t-cv){background:color-mix(in srgb,var(--c,#888) 16%,var(--tile))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#888) 35%,transparent)!important}
+:root[data-theme=dark] .tile:not(.t-video):not(.t-cv) :is(.t-label,.t-go,.t-big,strong,b,span){color:var(--ink)!important}
+:root[data-theme=dark] .tile:not(.t-video):not(.t-cv) .t-label{color:var(--c)!important;opacity:1}
+:root[data-theme=dark] .tile .chips li{background:#ffffff14;color:var(--ink)}
+:root[data-theme=dark] .home .grid>a.card{background:color-mix(in srgb,var(--c) 12%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+:root[data-theme=dark] .home .grid>a.card:hover{background:color-mix(in srgb,var(--c) 20%,var(--tile))}
+:root[data-theme=dark] .portfolio-icon{background:var(--c);color:#0e1111}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) .tile:not(.t-video):not(.t-cv){background:color-mix(in srgb,var(--c,#888) 16%,var(--tile))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#888) 35%,transparent)!important}
+:root:not([data-theme=light]) .tile:not(.t-video):not(.t-cv) :is(.t-label,.t-go,.t-big,strong,b,span){color:var(--ink)!important}
+:root:not([data-theme=light]) .tile:not(.t-video):not(.t-cv) .t-label{color:var(--c)!important;opacity:1}
+:root:not([data-theme=light]) .tile .chips li{background:#ffffff14;color:var(--ink)}
+:root:not([data-theme=light]) .home .grid>a.card{background:color-mix(in srgb,var(--c) 12%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+:root:not([data-theme=light]) .home .grid>a.card:hover{background:color-mix(in srgb,var(--c) 20%,var(--tile))}
+:root:not([data-theme=light]) .portfolio-icon{background:var(--c);color:#0e1111}}
+
+@media(max-width:900px){.home .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .bar{padding:8px 10px 0}.bar .in{border-radius:22px;padding:8px 8px 8px 16px}
+  .banner{margin:12px 10px 0;border-radius:24px;padding-block:52px 44px}
+  .home .banner{padding-block:60px 52px;border-radius:26px}
+  .marquee{margin:12px 10px 0}.marquee span{font-size:1rem}
+  .tile,.t-quote{padding:24px;border-radius:22px!important}
+}
+@media(max-width:600px){.home .grid{grid-template-columns:1fr}.home .banner .btn{font-size:.84rem;padding:12px 12px;min-width:0;white-space:nowrap}.hero-portrait{max-width:300px}}
+@media(prefers-reduced-motion:reduce){.banner,.marquee-track{animation:none!important}}
+}
+@media print{.marquee{display:none}}
+</style>
+<style id="contact-form-style">
+.sheet>p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+@media print{main,.page,.page>.in,.page .block{margin-block:0!important;padding-block:0!important}@page{margin:.5in .7in}.sheet>p{font-size:10.5pt;line-height:1.5;margin:0 0 7pt}.sheet header{margin-bottom:12pt;padding-bottom:10pt}}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.contact-form,.social-panel{background:var(--tile);border:1px solid var(--rule);border-radius:28px;padding:34px}
+.contact-form h2,.social-panel h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 6px}
+.contact-form .note{margin:0 0 22px;color:var(--muted);font-size:.92rem}
+.contact-form label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:.9rem;margin-bottom:16px;color:var(--ink)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form input,.contact-form select,.contact-form textarea{font:inherit;font-weight:400;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+.contact-form textarea{resize:vertical;min-height:150px}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.contact-form [aria-invalid=true]{border-color:#dc2626}
+.contact-form .btn{width:100%;border:0;cursor:pointer;margin-top:4px;background:var(--mesh,var(--ink))!important;background-size:180% 180%!important;color:#fff!important}
+.form-status{margin:12px 0 0;font-size:.9rem;color:var(--muted);min-height:1.4em}
+.form-status.err{color:#dc2626}
+.socials{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px}
+.socials a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .2s,background-color .2s}
+.socials a:hover{text-decoration:none;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+@media(hover:hover) and (pointer:fine){.socials a:hover{transform:translateX(4px)}}
+.socials svg{width:42px;height:42px;padding:10px;border-radius:13px;background:var(--brand);color:#fff;flex-shrink:0}
+.socials span{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.socials b{font-size:1rem;color:var(--ink);font-weight:700}
+.social-panel .note{font-size:.85rem;color:var(--muted);margin:0}
+.footer-social{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.footer-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);color:var(--muted);transition:color .2s,border-color .2s,transform .3s}
+.footer-social a:hover{color:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
+.footer-social svg{width:18px;height:18px}
+@media(max-width:820px){.contact-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.field-row{grid-template-columns:1fr;gap:0}.contact-form,.social-panel{padding:24px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.socials a,.footer-social a{transition:none!important;transform:none!important}}
+@media print{.contact-form,.footer-social{display:none}}
+</style>
+<style id="icons-style">
+/* Lucide icon sprite (#i-*) sizing and behaviour */
+.i{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex-shrink:0}
+.i-lg{width:24px;height:24px}
+.i-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:translateX(4px)}
+.btn .i{margin-right:6px}.btn .i-arrow{margin:0 0 0 2px}
+.portfolio-icon .i-lg{width:24px;height:24px}
+.page .card .card-icon{display:grid!important;place-items:center;width:46px;height:46px;border-radius:14px;margin-bottom:18px;background:color-mix(in srgb,var(--accent) 14%,var(--tile));color:var(--accent);border:0}
+.page .card .card-icon .i-lg{width:22px;height:22px}
+.pdf::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") no-repeat center/contain}
+.back a .i{margin-right:4px}
+@media(prefers-reduced-motion:reduce){.i-arrow{transition:none!important;transform:none!important}}
+</style>
+<style id="teaching-page">
+/* Teaching hub: materials bento, teaching-area cards, experience timeline */
+.t-sec{margin-top:8px}
+.sec-head{margin-bottom:26px}
+.sec-head .intro-label{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{margin:0;font-size:clamp(1.8rem,3.4vw,2.7rem)}
+.tbento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tb{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:30px;border-radius:28px;background:color-mix(in srgb,var(--c) 60%,var(--bg));color:var(--ink);overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.tb:hover{text-decoration:none}
+@media(hover:hover) and (pointer:fine){.tb:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px #0006}}
+.tb-course{--c:var(--lime)}.tb-class{--c:var(--sky)}.tb-lecture{--c:var(--violet)}
+.tb h3{margin:0;font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:800;line-height:1.15}
+.tb p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.tb .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--ink)}
+.tb-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--ink);color:var(--bg);margin-bottom:6px}
+.tb-label{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.tb-stats{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:6px 0 4px}
+.tb-stats li{display:flex;align-items:baseline;gap:6px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--bg) 70%,transparent);font-size:.85rem;color:var(--muted)}
+.tb-stats b{font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.mini-tl{display:flex;gap:4px;margin:6px 0 2px}
+.mini-tl span{flex:var(--w);min-width:0;padding:10px 4px;border-radius:10px;background:color-mix(in srgb,var(--bg) 72%,transparent);font-size:.72rem;font-weight:700;text-align:center;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-tl span:nth-child(even){background:color-mix(in srgb,var(--ink) 85%,transparent);color:var(--bg)}
+.mini-dual{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 2px}
+.mini-dual>span{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:10px 4px;border-radius:10px;background:color-mix(in srgb,var(--bg) 72%,transparent);font-size:.66rem;font-weight:700;text-align:center;color:var(--ink);word-break:keep-all}
+.mini-dual small{display:none}
+.mini-dual b{display:block;margin-top:2px;padding:4px 2px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:.62rem}
+.tb-demo{padding:0;background:#0b0d12;color:#fff}
+.tb-demo .tb-label{color:#ffffffb3}.tb-demo p{color:#ffffffc2}.tb-demo .go{color:#fff}
+.tb-media{position:relative;display:block;aspect-ratio:16/8;overflow:hidden;background:#e5e7eb}
+.tb-media img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.tb-demo:hover .tb-media img{transform:scale(1.04)}
+.tb-play{position:absolute;inset:auto 18px 18px auto;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--mesh,#0f766e);background-size:180% 180%;color:#fff;box-shadow:0 10px 26px -8px #0009}
+.tb-play .i{width:22px;height:22px;margin-left:3px}
+.tb-body{display:flex;flex-direction:column;gap:10px;padding:24px 30px 30px;flex:1}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.area{display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:24px;background:var(--tile);border:1px solid var(--rule)}
+.area .tb-ico{background:color-mix(in srgb,var(--accent) 14%,var(--tile));color:var(--accent)}
+.area h3{margin:0;font-size:1.3rem}
+.area-tag{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.area p:not(.area-tag){margin:0;color:var(--muted);font-size:.96rem}
+.area .go{margin-top:auto;padding-top:6px}
+.xp{list-style:none;margin:0;padding:0;position:relative}
+.xp::before{content:"";position:absolute;left:162px;top:10px;bottom:10px;width:2px;background:linear-gradient(#34d399,#22d3ee,#6366f1);border-radius:2px}
+.xp>li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:44px;position:relative;margin-bottom:18px}
+.xp>li::before{content:"";position:absolute;left:156px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.xp-when{margin:20px 0 0;font-size:.85rem;font-weight:700;color:var(--accent);text-align:right}
+.xp-card{padding:24px 28px;border-radius:22px;background:var(--tile);border:1px solid var(--rule)}
+.xp-card h3{margin:0 0 4px;font-size:1.3rem}
+.xp-where{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:.92rem;color:var(--muted)}
+.xp-card>p:not(.xp-where){margin:0 0 12px;font-size:.98rem}
+.xp-card .chips{justify-content:flex-start;margin:0}
+.xp-card .chips li{font-size:.78rem;padding:5px 12px;background:color-mix(in srgb,var(--accent) 10%,var(--bg));border:0;color:var(--ink)}
+:root[data-theme=dark] .tb:not(.tb-demo){background:color-mix(in srgb,var(--c) 14%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+:root[data-theme=dark] .tb .tb-label{color:var(--c)}
+:root[data-theme=dark] .tb:not(.tb-demo) .tb-ico{background:var(--c);color:#0e1111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tb:not(.tb-demo){background:color-mix(in srgb,var(--c) 14%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}:root:not([data-theme=light]) .tb .tb-label{color:var(--c)}:root:not([data-theme=light]) .tb:not(.tb-demo) .tb-ico{background:var(--c);color:#0e1111}}
+@media(max-width:900px){.areas{grid-template-columns:1fr}}
+@media(max-width:720px){.tbento{grid-template-columns:1fr}.tb{padding:24px;border-radius:22px}.tb-body{padding:20px 24px 24px}
+  .xp::before{left:7px}.xp>li{grid-template-columns:1fr;gap:6px;padding-left:30px}.xp>li::before{left:1px;top:4px}.xp-when{margin:0;text-align:left}}
+@media(prefers-reduced-motion:reduce){.tb,.tb-media img{transition:none!important;transform:none!important}}
+@media print{.tbento,.areas{display:block}.xp::before,.xp li::before{display:none}}
+</style>
+<style id="video-player">
+/* Teaching recording player: framed stage, poster cover with play button, meta bar, responsive */
+.player{margin:0;border-radius:28px;overflow:hidden;background:#0b0d12;color:#fff;box-shadow:0 40px 80px -40px #0009,0 0 0 1px #ffffff14;position:relative}
+.player::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#34d399,#22d3ee 40%,#6366f1 75%,#a855f7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.player-bar{display:flex;align-items:center;gap:10px;padding:14px 22px;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:#ffffffcc;border-bottom:1px solid #ffffff14}
+.rec-dot{width:9px;height:9px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 4px #f43f5e33}
+.player-dur{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#ffffff14;font-variant-numeric:tabular-nums}
+.player-stage{position:relative;background:#000;aspect-ratio:139/90}
+.player-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0;border-radius:0;aspect-ratio:auto;max-height:none}
+.player-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-start;gap:18px;padding:clamp(18px,4vw,36px);border:0;cursor:pointer;color:#fff;text-align:left;font:inherit;background:linear-gradient(to top,#000000d9 0%,#00000059 38%,#0000 65%),url("video/teaching-poster.jpg") center/cover no-repeat}
+.player-cover:focus-visible{outline:3px solid #5eead4;outline-offset:-6px}
+.pc-btn{display:grid;place-items:center;width:clamp(64px,8vw,88px);height:clamp(64px,8vw,88px);border-radius:50%;flex-shrink:0;background:var(--mesh,#0f766e);background-size:180% 180%;box-shadow:0 0 0 8px #ffffff26,0 18px 40px -10px #000c;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.pc-btn .i{width:42%;height:42%;margin-left:6%}
+.player-cover:hover .pc-btn{transform:scale(1.08);box-shadow:0 0 0 12px #ffffff33,0 18px 40px -10px #000c}
+.pc-text{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.pc-text b{font-family:var(--display,inherit);font-size:clamp(1.3rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pc-text small{font-size:.9rem;color:#ffffffc7}
+.player.playing .player-cover{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.player-meta{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;padding:20px 24px 22px}
+.pm-title{margin:0;font-family:var(--display,inherit);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;color:#fff}
+.pm-sub{margin:4px 0 0;font-size:.9rem;color:#ffffffb3;max-width:60ch}
+.player-actions{display:flex;gap:10px;flex-wrap:wrap}
+.player-actions a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;color:#fff;background:#ffffff14;border:1px solid #ffffff24;transition:background-color .2s,border-color .2s}
+.player-actions a:hover{text-decoration:none;background:#ffffff26;border-color:#ffffff47}
+@media(max-width:600px){
+  .player{border-radius:20px}
+  .player-bar{padding:12px 16px;font-size:.76rem}
+  .player-cover{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px}
+  .pc-text small{font-size:.8rem}
+  .pc-btn{width:54px;height:54px;box-shadow:0 0 0 6px #ffffff26,0 12px 30px -10px #000c}.pc-text b{font-size:1.15rem}
+  .player-meta{padding:16px 18px 18px}
+  .player-actions{width:100%}.player-actions a{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.pc-btn,.player.playing .player-cover{transition:none!important}.player-cover:hover .pc-btn{transform:none}}
+@media print{.player-cover,.player-actions{display:none}}
+</style>
+<style id="menu-fix">
+/* Small-screen menu: the pill bar became an oval when opened (burger shows up to 1180px) */
+@media screen and (max-width:600px){.home .banner .cta{display:flex;flex-wrap:wrap;gap:10px}.home .banner .cta .btn{flex:1 1 100%;width:100%;white-space:nowrap;font-size:.92rem;padding:12px 14px;text-align:center;justify-content:center}}
+@media screen and (max-width:1180px){
+  .bar .in{border-radius:20px}
+  .bar.open .in{border-radius:22px;padding:10px 10px 12px 18px;box-shadow:0 18px 40px -18px #00000040;background:var(--tile)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bar.open .nav{width:100%;padding-top:10px;margin-top:6px;border-top:1px solid var(--rule)}
+  .bar.open .menu{gap:2px}
+  .bar.open .menu a{display:block;font-size:1rem;font-weight:600;padding:12px 14px;border-radius:12px;background:transparent;color:var(--ink)}
+  .bar.open .menu a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .bar.open .menu a.on,.bar.open .menu a.on:hover{color:#fff!important;background:var(--mesh)!important;background-size:180% 180%!important}
+  .bar.open .mode{align-self:flex-start;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-book-marked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-message-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol><symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol><symbol id="i-presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5v15l12.5-7.5z"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol></svg>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to portfolio content</a>
+
+<div class="bar"><div class="in">
+  <a class="brand" href="#home">Kofi Ampomah</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+  <ul class="menu" id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#philosophy">Teaching Philosophy</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#evidence">Evidence</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button type="button" id="mode" class="mode" aria-label="Switch between light and dark mode">Dark mode</button>
+  </nav>
+</div></div>
+        
+
+<main id="main-content" tabindex="-1">
+<!-- HOME -->
+<div class="page home" id="home" style="--hue:var(--c1)">
+  <div class="banner"><div class="in hero-layout">
+    <div><p class="kicker">Kofi Ampomah · Teaching Portfolio</p><h1>Teaching computing through practical problems and <em>active learning.</em></h1><p class="sub">PhD Student in Computer Science<br>The University of Alabama</p><p class="hero-welcome">I study security and privacy in AI systems. I have led computer networking labs at the University of Alabama and taught three diploma cohorts in Ghana. Explore my teaching approach, classroom materials, and proposed course in usable security and privacy.</p><p class="cta"><a class="btn" href="#teaching">Explore teaching <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn ghost" href="cv.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download CV (PDF)</a></p><p class="hero-caption">Usable security · Privacy · Active learning</p></div>
+    <figure class="hero-portrait"><img src="photo.jpg" alt="Portrait of Kofi Ampomah" width="400" height="500" fetchpriority="high"><figcaption>Kofi Ampomah · The University of Alabama</figcaption></figure>
+  </div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Usable security</span><span>Privacy</span><span>Human factors</span><span>AI systems</span><span>Active learning</span><span>Computer networks</span><span>Phishing</span><span>Assessment</span><span>Usable security</span><span>Privacy</span><span>Human factors</span><span>AI systems</span><span>Active learning</span><span>Computer networks</span><span>Phishing</span><span>Assessment</span></div></div>
+  <div class="in">
+    <section class="bento" aria-labelledby="bento-heading">
+      <h2 id="bento-heading" class="bento-heading">Teaching at a glance</h2>
+      <a class="tile t-quote" href="#philosophy">
+        <span class="t-label">My approach to teaching</span>
+        <p class="t-big">I see myself as a facilitator. I believe students have learned something when they can say it back in their own way, with confidence.</p>
+        <ul class="chips"><li>Usable security</li><li>Privacy</li><li>Human factors</li><li>AI systems</li><li>Active learning</li></ul>
+        <span class="t-go">Read teaching statement <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+      </a>
+      <a class="tile t-stat" href="#activities"><strong id="bento-acts">10</strong><span>class activities documented</span><span class="t-go">See the evidence <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      <a class="tile t-stat" href="#teaching-experience"><strong>3</strong><span>teaching roles, in the U.S. and Ghana</span><span class="t-go">Teaching experience <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      <a class="tile t-video" href="#demo">
+        <video src="video/teaching-recording.mp4#t=20" muted preload="metadata" playsinline aria-hidden="true" tabindex="-1"></video>
+        <span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        <span class="t-caption"><span class="t-label">In the classroom</span><b>See my teaching in action</b></span>
+      </a>
+      <a class="tile t-course" href="#course"><span class="t-label">Course I designed</span><b>Usable Security and Privacy</b><span class="t-go">View the course <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      <a class="tile t-cv" href="cv.pdf" download><span class="t-label">Curriculum vitae</span><b>Download CV</b><span class="t-go">PDF <svg class="i i-arrow" aria-hidden="true"><use href="#i-download"/></svg></span></a>
+      <a class="tile t-mail" href="mailto:kampomah@crimson.ua.edu"><span class="t-label">Contact</span><b>kampomah@<wbr>crimson.ua.edu</b><span class="t-go">Send an email <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+    </section>
+    <div class="block">
+      <div class="portfolio-heading"><h2>Explore my portfolio</h2><span>Teaching, research, and professional experience</span></div>
+      <div class="grid">
+        <a class="card" href="#philosophy" style="--hue:var(--c2)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-book-open"/></svg></span><h3>Teaching Philosophy</h3><p>What I believe about learning, my role, and how I know learning has happened.</p><span class="go">Read teaching philosophy <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#teaching" style="--hue:var(--c4)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><h3>Teaching</h3><p>The course I designed, an example class period, and my teaching demonstration.</p><span class="go">Explore teaching <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#evidence" style="--hue:var(--c5)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span><h3>Evidence of Teaching</h3><p>Personal inventories, class activities, reflections, and resources.</p><span class="go">Explore teaching evidence <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#research" style="--hue:var(--c6)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-microscope"/></svg></span><h3>Research</h3><p>Security and privacy in extensible AI systems and community bots.</p><span class="go">View research <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#cv" style="--hue:var(--c8)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-file-text"/></svg></span><h3>Curriculum Vitae</h3><p>Education, teaching experience, publications, and professional development.</p><span class="go">View CV <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#contact" style="--hue:var(--c3)"><span class="portfolio-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-mail"/></svg></span><h3>Contact</h3><p>Email, research profiles, and professional networks.</p><span class="go">Get in touch <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      </div>
+    </div>
+    <div class="block"><p class="quote">“A grade summarizes performance. Assessment gives evidence about learning.”<small>From my teaching demonstration, September 22, 2026</small></p></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="about" style="--hue:var(--c1)">
+  <div class="banner"><div class="in"><p class="kicker">About</p><h1>About me</h1></div></div>
+  <div class="in">
+    <div class="block about">
+      <img class="avatar" src="photo.jpg" alt="Portrait of Kofi Ampomah" width="200" height="200">
+      <div class="prose">
+        <p>I am a PhD student in Computer Science at the University of Alabama, where I have served as a graduate teaching assistant for CS 438/538, Computer Networks. I hold a B.Sc. in Computer Engineering from Ghana Communication Technology University and an M.Sc. in Computer Science from the University of Ghana.</p>
+        <p>My research focuses on protecting user security and privacy in extensible AI systems. That work keeps reminding me that security depends on people as much as on technology, and it is the reason I designed the course in this portfolio, Usable Security and Privacy. My first-author paper on users’ security and privacy concerns about third-party Discord bots will appear at the <a href="#research">NDSS Symposium 2027</a>.</p>
+        <p>My teaching interests include computer networks, usable security and privacy, and human-centered approaches to computing. I see myself as a facilitator. I want students to connect technical concepts to practical decisions through hands-on work, clear explanations, and constructive feedback, and I consider a topic learned when students can say it back in their own way, with confidence.</p>
+        <p>This portfolio presents my teaching philosophy, a course I designed, sample lesson plans, and a recorded teaching demonstration. I developed it through AHE 603, College and University Teaching, at the University of Alabama in Fall 2026.</p>
+                <ul class="chips"><li>Usable security</li><li>Privacy</li><li>Human factors</li><li>AI systems</li><li>Active learning</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHING (section hub) -->
+<div class="page" id="teaching" style="--hue:var(--c4)">
+  <div class="banner"><div class="in"><p class="kicker">Teaching</p><h1>Courses and classroom practice</h1><p class="sub">Three teaching roles in the U.S. and Ghana, a course I designed, and the plans and recording behind my teaching.</p></div></div>
+  <div class="in">
+    <section class="block t-sec" aria-labelledby="materials-heading">
+      <div class="sec-head"><p class="intro-label">Teaching materials</p><h2 id="materials-heading">Course design, lesson plans, and a recorded lesson</h2></div>
+      <div class="tbento">
+        <a class="tb tb-course" href="#course">
+          <span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-book-marked"/></svg></span>
+          <span class="tb-label">Course design · Proposed elective</span>
+          <h3>Usable Security and Privacy</h3>
+          <p>Built with backward design: learning outcomes first, then the evidence of learning, then the activities.</p>
+          <ul class="tb-stats"><li><b>15</b>weeks</li><li><b>10</b>learning outcomes</li><li><b>12</b>topics</li></ul>
+          <span class="go">View the course <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="tb tb-class" href="#class">
+          <span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-presentation"/></svg></span>
+          <span class="tb-label">Class session plan · 50 minutes</span>
+          <h3>Phishing and social engineering</h3>
+          <div class="mini-tl" aria-hidden="true"><span style="--w:5">Poll</span><span style="--w:10">Lesson</span><span style="--w:10">Sort</span><span style="--w:13">Simulate</span><span style="--w:7">Quiz</span><span style="--w:5">Exit</span></div>
+          <p>Four checks on learning in one class: a vote, a labeling task, a quiz, and an exit question.</p>
+          <span class="go">View the class plan <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="tb tb-lecture" href="#lecture">
+          <span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <span class="tb-label">Lecture plan · Dual Planning Guide</span>
+          <h3>One lecture, planned twice</h3>
+          <div class="mini-dual" aria-hidden="true"><span>Bookend<small>Update your classmate</small></span><span>Overlay<small>Guided notes</small><b>Lecturette</b></span><span>Interleave<small>Think-pair-share</small></span><span>Overlay<small>Guided notes</small><b>Lecturette</b></span><span>Bookend<small>Lecture wrapper</small></span></div>
+          <p>What I present, and what students do at the same time.</p>
+          <span class="go">View the lecture plan <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="tb tb-demo" href="#demo">
+          <span class="tb-media"><img src="slides/s-1.jpg" alt="" loading="lazy" width="640" height="400"><span class="tb-play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+          <span class="tb-body">
+            <span class="tb-label">Teaching demonstration · Sep 22, 2026</span>
+            <h3>Assessment vs. grading</h3>
+            <p>My recorded 10-minute lesson, with slides.</p>
+            <span class="go">Watch the demonstration <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block t-sec" aria-labelledby="subjects-heading">
+      <div class="sec-head"><p class="intro-label">Teaching areas</p><h2 id="subjects-heading">What I teach</h2></div>
+      <div class="areas">
+        <article class="area"><span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-network"/></svg></span><h3>Computer networks</h3><p class="area-tag">Teaching assistant · CS 438/538</p><p>Hands-on labs in TCP/IP, routing, DNS, HTTP, Wireshark analysis, and Linux systems, with grading and written feedback.</p></article>
+        <article class="area"><span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Usable security and privacy</h3><p class="area-tag">Proposed course · Course design and sample lessons</p><p>A course connecting human behavior, security interfaces, and privacy decisions, supported by learning outcomes and sample lesson plans.</p><a class="go" href="#course">Explore the proposed course <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="area"><span class="tb-ico"><svg class="i i-lg" aria-hidden="true"><use href="#i-megaphone"/></svg></span><h3>Digital marketing</h3><p class="area-tag">Instructor · IPMC Ghana</p><p>Interactive lectures, workshops, mentorship, and scenario-based projects covering website design, SEO, social media, and analytics.</p></article>
+      </div>
+    </section>
+
+    <section class="block t-sec" id="teaching-experience" aria-labelledby="xp-heading">
+      <div class="sec-head"><p class="intro-label">Experience</p><h2 id="xp-heading">Teaching experience</h2></div>
+      <ol class="xp">
+        <li><p class="xp-when">Aug 2025 – May 2026</p><div class="xp-card"><h3>Graduate Teaching Assistant</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> CS 438/538 Computer Networks · The University of Alabama</p><p>Led hands-on networking labs and graded labs, quizzes, and assignments with standardized rubrics and written feedback.</p><ul class="chips"><li>TCP/IP</li><li>Ping</li><li>Traceroute</li><li>Routing</li><li>DNS</li><li>HTTP</li><li>Wireshark</li><li>Linux</li></ul></div></li>
+        <li><p class="xp-when">Jul 2024 – Jul 2025</p><div class="xp-card"><h3>Digital Channels Instructor</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> Diploma in Digital Marketing · IPMC Ghana</p><p>Taught three cohorts through interactive lectures, practical workshops, and one-on-one mentorship, and supervised scenario-based student projects.</p><ul class="chips"><li>Website design</li><li>SEO</li><li>Social media marketing</li><li>Analytics</li></ul></div></li>
+        <li><p class="xp-when">Jul 2022 – Sep 2023</p><div class="xp-card"><h3>Teaching Assistant and Data Analyst</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> Ghana Communication Technology University</p></div></li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<!-- EVIDENCE (section hub) -->
+<div class="page" id="evidence" style="--hue:var(--c5)">
+  <div class="banner"><div class="in"><p class="kicker">Evidence of Teaching</p><h1>How I prepare and keep improving</h1></div></div>
+  <div class="in">
+    <div class="block">
+      <div class="grid">
+        <a class="card" href="#inventories" style="--hue:var(--c5)"><span class="portfolio-icon card-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-bar-chart"/></svg></span><h3>Personal Inventories</h3><p>My teaching style, view of learning, motivation to teach, and lecture style.</p><span class="go">See my results <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#activities" style="--hue:var(--c9)"><span class="portfolio-icon card-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><h3>Class Activities</h3><p>Documented AHE 603 activities and planned work, organized by class-session date.</p><span class="go">See all activities <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#reflections" style="--hue:var(--c7)"><span class="portfolio-icon card-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-message-text"/></svg></span><h3>Ongoing Reflections</h3><p>Syllabus review, student engagement cases, AI in teaching, and further development.</p><span class="go">Read reflections <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="card" href="#resources" style="--hue:var(--c8)"><span class="portfolio-icon card-icon" aria-hidden="true"><svg class="i i-lg" aria-hidden="true"><use href="#i-library"/></svg></span><h3>Teaching Resources</h3><p>My personal learning environment: people, journals, books, and tools.</p><span class="go">See my resources <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+      </div>
+    </div>
+    <div class="block prose">
+      <h2>Student feedback</h2>
+      <p>Student evaluations and peer-observation reports are not included in this portfolio. The evidence here is course designs, class plans, teaching materials, and self-assessments. These show how I prepare and plan, not measured student outcomes.</p><p>My next step is to collect brief, anonymous feedback on what helps students learn and what remains unclear, then make one specific change and explain it to the class.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="page" id="activities" data-parent="evidence" style="--hue:var(--c9)">
+  <div class="banner"><div class="in"><p class="kicker">Class Activities · AHE 603 · Fall 2026</p><h1>Teaching development, session by session</h1><p class="sub">Organized by class session. Planned activities are marked separately from completed work.</p></div></div>
+  <div class="in">
+    <div class="block"><div class="count"><div><strong id="n-done">9</strong>documented activities</div><div><strong id="n-soon">6</strong>planned activities</div></div></div>
+    <div class="block">
+      <div class="acts">
+        <article class="card act">
+          <p class="meta">Chapter 1, Engaged Teaching</p>
+          <h3>Teaching Style Inventory</h3>
+          <p class="links"><a href="#inventories">Personal Inventories <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/teaching-style-inventory.pdf">My results</a></p>
+          <p>The Teaching Style Inventory identifies facilitation as my strongest preference (9.25), followed by expert knowledge (8.5) and delegation (8.25). These results connect with my emphasis on questions, guided practice, and student explanations. My development goal is to balance facilitation with direct instruction when students need a clearer starting point.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Engaged Teaching</p>
+          <h3>Teaching Philosophy Statement</h3>
+          <p class="links"><a href="#philosophy">Teaching Philosophy <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          <p>My teaching philosophy centers on students explaining ideas in their own words and applying them with confidence. The statement connects this belief to feedback, project work, and building on prior knowledge. It provides a framework for choosing activities and checking whether learning has happened.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Chapter 2, Developing PCK</p>
+          <h3>Focused Autobiographical Sketch</h3>
+          <p class="links"><a href="#philosophy">Teaching Philosophy <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          <p>My teaching philosophy draws on the value I place on understanding a subject well enough to explain and use it. It connects that perspective with my role as a facilitator and my commitment to learning from experts. This connection helps me consider both the knowledge students bring and the support they need to move forward.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Developing PCK</p>
+          <h3>Personal Learning Environment</h3>
+          <p class="links"><a href="#resources">Resources <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          <p>This learning environment brings together colleagues, teaching journals, conferences, books, and online resources. It supports the ongoing development of my subject knowledge and classroom practice. I plan to use these sources to find teaching examples, compare approaches, and seek advice when a lesson needs improvement.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Chapter 3, Understanding Student Learning</p>
+          <h3>You Might Be a Constructivist If Inventory</h3>
+          <p class="links"><a href="#inventories">Personal Inventories <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/constructivist-inventory.pdf">My results</a></p>
+          <p>The inventory records three cognitivist responses, two constructivist responses, two humanist responses, and no behaviorist responses. This pattern is consistent with my interest in how students organize ideas and connect new material to prior knowledge. In lesson planning, I want to make those connections visible through explanations, examples, and questions.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Chapter 4, Learning Goals and Syllabus Design</p>
+          <h3>Backward Design Template and Syllabus Review</h3>
+          <p class="links"><a href="#course">About the Course <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a href="#reflections">Reflections <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          <p>The course design begins with what students should be able to do, then identifies evidence of learning and suitable activities. The syllabus review also highlights the importance of clear grading information. My course page includes an outcome-to-assessment map so that the purpose of each learning activity is easier to understand.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Chapter 7, Engaging Students</p>
+          <h3>Instructor Motivation Quiz</h3>
+          <p class="links"><a href="#inventories">Personal Inventories <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/instructor-motivation-quiz.pdf">My results</a></p>
+          <p>Enlightenment is my strongest recorded teaching motivator, with a score of 30. The result connects with my interest in helping students develop understanding and confidence. It also reminds me to explain the practical purpose of an activity, since students may bring motivations that differ from my own.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Engaging Students</p>
+          <h3>Student Engagement Activities List</h3>
+          <p class="links"><a href="#class">Example Class <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a href="#reflections">Reflections <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/phishing-class-plan.pdf">My class plan</a></p>
+          <p>The phishing class plan combines individual judgments, discussion, and analysis of example messages. Students are asked to explain the evidence behind a decision rather than only label a message as safe or unsafe. The plan gives me a way to observe their reasoning and address uncertainty during the class.</p>
+        </article>
+        <article class="card act">
+          <p class="meta">Chapter 10, Lecturing Effectively</p>
+          <h3>Lecture Style Inventory</h3>
+          <p class="links"><a href="#inventories">Personal Inventories <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/lecture-style-inventory.pdf">My results</a></p>
+          <p>The Lecture Style Inventory records Fascinator at 61, Inspirer at 26, Energizer at 10, and Performer at 3. These results provide a starting point for examining how I explain a subject and hold attention. My planned response is to combine focused explanations with guided notes and opportunities for students to demonstrate understanding.</p>
+        </article>
+        <!-- Upcoming: when you finish one, remove " soon" from its class, add your links and reflection, and change the meta line. Delete any you leave out. -->
+        <article class="card act">
+          <p class="meta">Lecturing Effectively</p>
+          <h3>Dual Planning Guide</h3>
+          <p class="links"><a href="#lecture">Lecture Plan <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+          <p>The Dual Planning Guide places instructor explanations alongside student activity. The structure alternates short lecture segments with guided notes, peer discussion, and a closing reflection. The proposed worked example on the lecture page shows how this structure can support a lesson on phishing and security decisions.</p>
+        </article>
+        <article class="card act soon"><p class="meta">Chapter 11, Facilitating Discussion</p><h3>Discussion Protocol</h3><p class="note">Planned focus: a structured discussion with an opening question, time to prepare, clear participation expectations, and a closing synthesis. This portfolio does not yet include a completed protocol or reflection.</p></article>
+        <article class="card act soon"><p class="meta">Chapter 12, Collaborative Learning</p><h3>Best of Times / Worst of Times Short Paper</h3><p class="note">Planned focus: compare helpful and difficult group-learning experiences to identify conditions that support collaboration. A completed personal account is not included in this portfolio.</p></article>
+        <article class="card act soon"><p class="meta">Collaborative Learning</p><h3>Collaborative Learning Activity Template</h3><p class="note">Planned focus: define a shared task, individual responsibilities, group roles, and evidence of learning. The completed activity template is not included in this portfolio.</p></article>
+        <article class="card act soon"><p class="meta">Chapter 14, Assessing and Evaluating Teaching</p><h3>DIY Mid-Term Teaching Evaluation</h3><p class="note">Planned focus: ask students what helps them learn, what creates difficulty, and what change would be useful. Responses would inform a specific teaching adjustment and a follow-up explanation to the class.</p></article>
+        <article class="card act soon"><p class="meta">Assessing and Evaluating Teaching</p><h3>Multiple Task Mastery Template</h3><p class="note">Planned focus: define observable tasks, describe the evidence needed to demonstrate mastery, and identify opportunities for feedback and further practice.</p></article>
+      </div>
+    </div>
+    <div class="block prose">
+      <h2>Also in this portfolio</h2>
+      <ul>
+        <li><a href="#demo">Teaching demonstration</a>, September 22, 2026</li>
+        <li><a href="#reflections">UA AI Experience badge and reflection</a>, September 21, 2026</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="page" id="philosophy" style="--hue:var(--c2)">
+  <div class="banner"><div class="in"><p class="kicker">Teaching Philosophy</p><h1>Students have learned it when they can say it back in their own way</h1></div></div>
+  <div class="in">
+    <div class="block">
+      <article class="sheet">
+        <header>
+          <p class="doc">Statement of Teaching Philosophy</p>
+          <p class="who">Kofi Ampomah</p>
+          <p class="role">PhD Student, Computer Science · The University of Alabama · <a href="mailto:kampomah@crimson.ua.edu">kampomah@crimson.ua.edu</a></p>
+        </header>
+        <p>I teach computer science as a path from recognizing an idea to explaining it and using it. My work leading networking labs and teaching practical courses, together with my research in usable security and privacy, keeps me focused on learning that students can use. I judge my teaching by whether students can explain a concept in their own words and apply it with confidence.</p>
+        <p>I believe students learn best when they have the chance to say back what they have been taught, clearly and in their own way. If I teach Python functions, I want students to understand them well enough to tell me how a function relates to something in their own lives. In a networking lab, I want a student who runs traceroute to be able to explain what each hop means.</p>
+        <p>I see myself as a facilitator. I want students to bring their projects to me, and I use those conversations to guide them through back-and-forth feedback that starts from what each student already understands best. The same conversations show me where my own explanations need work.</p>
+        <p>I structure each class so that students first see that what they already know is valid, and then meet the new material as an upgrade to that understanding. When students see their experience counted, they value their own effort and pay closer attention to what is being added. I usually open with a short question or partner discussion that draws out what students already know before I introduce anything new.</p>
+        <p>Learning has happened when students can use what they learned, without fear or doubt, whenever they are asked. I check for this during class with think-pair-share prompts and short exit questions. The moment I value most is when a student applies that knowledge to reach a project's goals.</p>
+        <p>I prepare to teach by reading and watching experts on each topic I plan to cover, which gives me the confidence to explain the material with ease. Computing changes quickly, so I will keep building my pedagogical content knowledge through books, research papers, and advice from senior colleagues, and I will use feedback from students in my sections to improve both my teaching and my knowledge.</p>
+        <p>Students in my classroom can expect clear explanations, regular practice and discussion, and feedback that helps them take the next step. I want them to grow more independent, and I stay available when they get stuck.</p>
+      </article>
+      <p class="center note noprint">For your application materials, use the button below and choose “Save as PDF” in the print dialog.</p>
+      <p class="center noprint"><button type="button" class="mode" id="print">Print / Save statement as PDF</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORIES -->
+<div class="page" id="inventories" data-parent="evidence" style="--hue:var(--c5)">
+  <div class="banner"><div class="in"><p class="kicker">Personal Inventories</p><h1>What four self-assessments say about me</h1><p class="sub">Each inventory comes from <i>Engaged Teaching</i> and was completed in class between August and October 2026.</p></div></div>
+  <div class="in">
+    <div class="block grid">
+      <div class="card">
+        <h3>My teaching style</h3>
+        <div class="bars">
+          <div class="bar-row top"><span>Facilitator</span><div class="track"><div class="fill" style="width:92.5%"></div></div><span>9.25</span></div>
+          <div class="bar-row"><span>Expert</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div>
+          <div class="bar-row"><span>Delegator</span><div class="track"><div class="fill" style="width:82.5%"></div></div><span>8.25</span></div>
+          <div class="bar-row"><span>Formal authority</span><div class="track"><div class="fill" style="width:75%"></div></div><span>7.5</span></div>
+          <div class="bar-row"><span>Personal model</span><div class="track"><div class="fill" style="width:72.5%"></div></div><span>7.25</span></div>
+        </div>
+        <p class="note">Teaching Style Inventory. Bars drawn on a 0–10 axis. <a class="pdf" href="evidence/teaching-style-inventory.pdf">My results</a></p>
+        <p>Facilitator leads, which matches my philosophy: I direct students by asking questions and exploring options. The scores are close, so I move between styles. The inventory warns that facilitation can be slow and can fail when a direct explanation is needed.</p>
+      </div>
+      <div class="card">
+        <h3>My view of learning</h3>
+        <div class="bars">
+          <div class="bar-row top"><span>Cognitivism</span><div class="track"><div class="fill" style="width:42.9%"></div></div><span>3</span></div>
+          <div class="bar-row"><span>Constructivism</span><div class="track"><div class="fill" style="width:28.6%"></div></div><span>2</span></div>
+          <div class="bar-row"><span>Humanism</span><div class="track"><div class="fill" style="width:28.6%"></div></div><span>2</span></div>
+          <div class="bar-row"><span>Behaviorism</span><div class="track"><div class="fill" style="width:0%"></div></div><span>0</span></div>
+        </div>
+        <p class="note">You Might Be a Constructivist If Inventory. Seven questions. <a class="pdf" href="evidence/constructivist-inventory.pdf">My results</a></p>
+        <p>I think about learning mostly as a mental process: how students organize new information and connect it to what they know. None of my answers were behaviorist, so rewards and penalties are not where I start.</p>
+      </div>
+      <div class="card">
+        <h3>Why I teach</h3>
+        <div class="bars">
+          <div class="bar-row top"><span>Enlightenment</span><div class="track"><div class="fill" style="width:60%"></div></div><span>30</span></div>
+          <div class="bar-row"><span>Connection</span><div class="track"><div class="fill" style="width:12%"></div></div><span>6</span></div>
+          <div class="bar-row"><span>Security</span><div class="track"><div class="fill" style="width:10%"></div></div><span>5</span></div>
+          <div class="bar-row"><span>Influence</span><div class="track"><div class="fill" style="width:10%"></div></div><span>5</span></div>
+          <div class="bar-row"><span>Accomplishment</span><div class="track"><div class="fill" style="width:0%"></div></div><span>0</span></div>
+        </div>
+        <p class="note">Instructor Motivation Quiz. Ten questions, five points each; 15 or more marks an important motivator. <a class="pdf" href="evidence/instructor-motivation-quiz.pdf">My results</a></p>
+        <p>One category dominates: I teach for purpose and growth, not for awards. I need to remember that many students are motivated differently than I am.</p>
+      </div>
+      <div class="card">
+        <h3>How I lecture</h3>
+        <div class="bars">
+          <div class="bar-row top"><span>Fascinator</span><div class="track"><div class="fill" style="width:61%"></div></div><span>61</span></div>
+          <div class="bar-row"><span>Inspirer</span><div class="track"><div class="fill" style="width:26%"></div></div><span>26</span></div>
+          <div class="bar-row"><span>Energizer</span><div class="track"><div class="fill" style="width:10%"></div></div><span>10</span></div>
+          <div class="bar-row"><span>Performer</span><div class="track"><div class="fill" style="width:3%"></div></div><span>3</span></div>
+        </div>
+        <p class="note">Lecture Style Inventory. Twenty items, five points each; the four totals add up to 100. <a class="pdf" href="evidence/lecture-style-inventory.pdf">My results</a></p>
+        <p>Fascinator is my highest-scoring category, followed by Inspirer. I take this result as a prompt to examine how my explanations support understanding, rather than treating attention alone as evidence of learning. I plan to pair short explanations with guided notes, peer discussion, and an exit response so that students have opportunities to organize and use the material.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE -->
+<div class="page" id="course" data-parent="teaching" style="--hue:var(--c4)">
+  <div class="banner"><div class="in"><p class="kicker">Proposed Course · Upper-level undergraduate elective · 3 credits</p><h1>Usable Security and Privacy</h1><p class="sub">How people interact with security and privacy technologies, and how to design systems that work for them.</p></div></div>
+  <div class="in">
+    <div class="block grid">
+      <div class="card">
+        <h3>Course description</h3>
+        <p>Usable Security and Privacy examines how people interact with security and privacy technologies. The course studies the relationship between technical security mechanisms, human behavior, interface design, decision making, and privacy expectations.</p>
+        <p>Students examine authentication, passwords, multifactor authentication, phishing, security warnings, privacy notices, permissions, consent interfaces, data sharing, tracking, account recovery, and emerging AI systems.</p>
+        <p>The course emphasizes analyzing real systems, evaluating user experiences, designing studies, and proposing security and privacy improvements.</p>
+      </div>
+      <div class="card">
+        <h3>Who the course is for</h3>
+        <ul>
+          <li>Students with an introductory background in computing or computer science.</li>
+          <li>Students familiar with common web and mobile applications.</li>
+          <li>Programming experience helps but is not required for most activities.</li>
+          <li>No prior human-computer interaction course is needed.</li>
+        </ul>
+        <p class="note">This is a proposed course. The term, meeting times, and office hours will be set when it is offered.</p>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Course goals and student learning outcomes</h2>
+      <p>By the end of the course, students should be able to:</p>
+      <div class="grid">
+        <div class="card"><ol>
+          <li>Explain major concepts in usable security, privacy, and human-centered security.</li>
+          <li>Identify usability problems in security and privacy mechanisms.</li>
+          <li>Analyze how human behavior affects security and privacy outcomes.</li>
+          <li>Evaluate authentication, permission, consent, warning, and privacy interfaces.</li>
+          <li>Apply threat modeling and user-centered design principles to security problems.</li>
+        </ol></div>
+        <div class="card"><ol start="6">
+          <li>Design a basic usable-security or privacy user study.</li>
+          <li>Select appropriate qualitative and quantitative methods for evaluating security interfaces.</li>
+          <li>Interpret user-study findings and communicate results.</li>
+          <li>Propose security and privacy designs that account for both technical risks and user needs.</li>
+          <li>Critically evaluate emerging security and privacy challenges involving AI systems.</li>
+        </ol></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Topics we cover</h2>
+      <ul class="pills"><li>Authentication</li><li>Passwords</li><li>Multifactor authentication</li><li>Phishing</li><li>Security warnings</li><li>Privacy notices</li><li>Permissions</li><li>Consent interfaces</li><li>Data sharing</li><li>Tracking</li><li>Account recovery</li><li>Emerging AI systems</li></ul>
+    </div>
+    <div class="block">
+      <h2>Course design: backward design</h2>
+      <p class="prose">Starting from the outcomes, I decide what evidence would show students reached them, and only then plan the learning experiences.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Outcomes</th><th>Desired result</th><th>Evidence</th><th>Learning experiences</th></tr></thead>
+        <tbody>
+          <tr><td>1, 3</td><td>Students explain core concepts and how human behavior changes security outcomes.</td><td>Short in-class quizzes and exit responses; reading responses.</td><td>Brief lessons opened with a vote on a real example, followed by discussion of why people decide as they do.</td></tr>
+          <tr><td>2, 4</td><td>Students find and judge usability problems in real security and privacy interfaces.</td><td>Interface critique of a live login, permission or consent flow.</td><td>Small-group walkthroughs of real messages, warnings and privacy notices.</td></tr>
+          <tr><td>5, 9</td><td>Students design improvements that respect both technical risk and user needs.</td><td>Redesign proposal with a threat model and rationale.</td><td>Scenario simulations and design studio sessions with peer feedback.</td></tr>
+          <tr><td>6, 7, 8</td><td>Students plan a user study, choose methods, and report what the findings mean.</td><td>Study design, then a short results report and presentation.</td><td>Methods workshops; piloting a study protocol on classmates.</td></tr>
+          <tr><td>10</td><td>Students evaluate security and privacy questions raised by AI systems.</td><td>Case analysis of an AI agent, bot or assistant.</td><td>Case discussions drawn from current research.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="block">
+      <h2>Course schedule</h2>
+      <p class="note">Proposed 15-week schedule. The preparation column lists planned readings and cases, not a final reading list; dates would be confirmed before the course is offered.</p><div class="scroll"><table><thead><tr><th>Week</th><th>Topic</th><th>Planned preparation</th><th>Assignment or checkpoint</th></tr></thead><tbody><tr><td>1</td><td>Human-centered security and privacy</td><td>Introductory concept overview and a familiar application interface</td><td>Short reflection on a security decision</td></tr><tr><td>2</td><td>Human behavior and threat models</td><td>User scenario and threat-model worksheet</td><td>Scenario analysis</td></tr><tr><td>3</td><td>Passwords and authentication</td><td>Example sign-in and password-creation flows</td><td>Authentication critique</td></tr><tr><td>4</td><td>Multifactor authentication and account recovery</td><td>Example enrollment and recovery flows</td><td>Recovery-flow analysis</td></tr><tr><td>5</td><td>Phishing and social engineering</td><td>Fictional messages and the phishing class plan</td><td>Message analysis with a verification strategy</td></tr><tr><td>6</td><td>Security warnings and risk communication</td><td>Example browser and application warnings</td><td>Warning redesign proposal</td></tr><tr><td>7</td><td>Privacy notices, permissions, and consent</td><td>Example notices and permission requests</td><td>Consent-interface critique</td></tr><tr><td>8</td><td>Data sharing, tracking, and user expectations</td><td>Data-flow scenario and discussion prompts</td><td>Project question and initial threat model</td></tr><tr><td>9</td><td>User-centered design</td><td>Design brief and peer-review criteria</td><td>Prototype and design rationale</td></tr><tr><td>10</td><td>User-study methods and research ethics</td><td>Sample interview questions and study protocol</td><td>Study proposal and consent plan</td></tr><tr><td>11</td><td>Piloting and evaluating a study</td><td>Protocol checklist and sample data</td><td>Peer pilot or analysis of supplied data</td></tr><tr><td>12</td><td>Interpreting and communicating findings</td><td>Example qualitative responses and summary results</td><td>Findings summary and limitations</td></tr><tr><td>13</td><td>Security and privacy in AI systems</td><td>Scenario involving an AI assistant or community bot</td><td>AI-system case analysis</td></tr><tr><td>14</td><td>Design revision and peer feedback</td><td>Project drafts and review rubric</td><td>Revised design and presentation outline</td></tr><tr><td>15</td><td>Project presentations and reflection</td><td>Project presentations and course outcome review</td><td>Final report, presentation, and learning reflection</td></tr></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS -->
+<div class="page" id="class" data-parent="teaching" style="--hue:var(--c3)">
+  <div class="banner"><div class="in"><p class="kicker">Class Session Plan · 50 minutes</p><h1>Phishing and social engineering</h1><p class="sub">Goal: students learn how to identify phishing and make safer security decisions.</p></div></div>
+  <div class="in">
+    <div class="block">
+      <ul class="timeline">
+        <li><div class="t">0–5 min</div><div><h3>Opening activity</h3><p>I show a phishing email and ask, “Would you click this?” Students vote yes, no, or unsure.</p></div></li>
+        <li><div class="t">5–15 min</div><div><h3>Short lesson</h3><p>What phishing is, common warning signs, and why people fall for it.</p></div></li>
+        <li><div class="t">15–25 min</div><div><h3>Phishing activity</h3><p>I show three example messages. Students label each one phishing, legitimate, or unsure, and we discuss why.</p></div></li>
+        <li><div class="t">25–38 min</div><div><h3>Simulation</h3><p>Small groups each receive a phishing scenario and answer: Is it phishing? What warning signs do you see? What should the user do?</p></div></li>
+        <li><div class="t">38–45 min</div><div><h3>Pop quiz</h3><p>Four or five multiple-choice questions covering the lesson.</p></div></li>
+        <li><div class="t">45–50 min</div><div><h3>Exit activity</h3><p>Name one phishing warning sign. What should you do when you receive a suspicious message?</p></div></li>
+      </ul>
+      <p class="center"><a class="pdf" href="evidence/phishing-class-plan.pdf">My original class plan</a></p>
+    </div>
+    <div class="block">
+      <h2 class="center">Discussion questions</h2>
+      <ul class="qlist">
+        <li>Would you click this?</li>
+        <li>Is it phishing?</li>
+        <li>What warning signs do you see?</li>
+        <li>What should the user do?</li>
+        <li>What should you do when you receive a suspicious message?</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h2 class="center">Teaching strategies in this class</h2>
+      <div class="grid">
+        <div class="card"><h3>Opening poll</h3><p>A quick vote gets every student to commit to an answer before the lesson starts.</p></div>
+        <div class="card"><h3>Short lecture</h3><p>Ten minutes of direct teaching on what phishing is and why people fall for it.</p></div>
+        <div class="card"><h3>Sorting activity</h3><p>Students label real messages as phishing, legitimate, or unsure, then explain why.</p></div>
+        <div class="card"><h3>Small-group simulation</h3><p>Groups work through a scenario and decide what the user should do.</p></div>
+        <div class="card"><h3>Pop quiz</h3><p>Four or five multiple-choice questions show me what the class understood.</p></div>
+        <div class="card"><h3>Exit activity</h3><p>Two short questions tell me what to revisit next time.</p></div>
+      </div>
+    </div>
+    <div class="block"><p class="quote">Four checks on learning in fifty minutes: a vote, a labeling task, a quiz, and an exit question.<small>Each one gives me evidence I can act on before the next class. Supports course outcomes 1, 2 and 3.</small></p></div>
+  </div>
+</div>
+
+<!-- LECTURE (from the Dual Planning Guide, Oct 22) -->
+<div class="page" id="lecture" data-parent="teaching" style="--hue:var(--c9)">
+  <div class="banner"><div class="in"><p class="kicker">Lecture Plan · 50 minutes · Usable Security and Privacy</p><h1>One lecture, planned twice</h1><p class="sub">A proposed worked example using the Dual Planning Guide structure: instructor explanations alongside student activity.</p></div></div>
+  <div class="in">
+    <div class="block prose">
+      <p class="note">This is a proposed lesson. My recorded teaching is on the <a href="#demo">Teaching Demonstration</a> page.</p><p>This lesson examines phishing and security decision making in Usable Security and Privacy. It supports course outcomes 2, 3, and 4: identifying usability problems, analyzing human behavior, and evaluating security interfaces. By the end, students should be able to identify evidence in a suspicious message, explain how a message encourages action, and propose a safer way to verify the request.</p>
+    </div>
+    <div class="block">
+      <h2 class="center">50-minute class plan</h2><p class="center note">Five activity segments from the Dual Planning Guide.</p>
+      <ol class="dual" aria-label="Five-segment class plan">
+        <li class="seg" style="--m:5"><div class="stu"><p class="kind">Bookend</p><h3>Update Your ClassMate</h3><p class="min">5 min</p></div></li>
+        <li class="seg" style="--m:15"><div class="stu"><p class="kind">Overlay</p><h3>Guided Notes</h3><p class="min">15 min</p></div><div class="me">Lecturette</div></li>
+        <li class="seg" style="--m:5"><div class="stu"><p class="kind">Interleave</p><h3>Think-Pair-Share</h3><p class="min">5 min</p></div></li>
+        <li class="seg" style="--m:15"><div class="stu"><p class="kind">Overlay</p><h3>Guided Notes</h3><p class="min">15 min</p></div><div class="me">Lecturette</div></li>
+        <li class="seg" style="--m:5"><div class="stu"><p class="kind">Bookend</p><h3>Lecture Wrapper</h3><p class="min">5 min</p></div></li>
+      </ol>
+      <ul class="key"><li>Student activity</li><li class="me">Instructor lecturette</li></ul><p class="center note timing-note">The guide’s segments total 45 minutes (5 + 15 + 5 + 15 + 5). The remaining 5 minutes allow for transitions and questions.</p>
+      
+    </div>
+    <div class="block">
+      <h2 class="center">Segment by segment</h2>
+      <div class="segs">
+        <div class="card"><p class="meta">0–5 min · Bookend</p><h3>Update Your ClassMate</h3><p>Students recall one idea from the previous class and explain it to a partner. Each pair connects that idea to a familiar login, warning, or suspicious message. I use a few shared responses to identify prior knowledge and introduce the question: what makes a security decision difficult?</p></div>
+        <div class="card"><p class="meta">5–20 min · Overlay</p><h3>Lecturette 1 with Guided Notes</h3><p>I introduce phishing through a fictional message and model how to separate a claim from the evidence supporting it. Guided notes ask students to record the claimed sender, requested action, signs of urgency, and a way to verify the request independently. Students also note what they cannot determine from the message alone.</p></div>
+        <div class="card"><p class="meta">20–25 min · Interleave</p><h3>Think-Pair-Share</h3><p>Students consider: “A message uses your university name and asks you to sign in immediately. What evidence would you need before acting?” They write an individual response, compare reasoning with a partner, and share one verification step. I use the discussion to distinguish visual familiarity from independent verification.</p></div>
+        <div class="card"><p class="meta">25–40 min · Overlay</p><h3>Lecturette 2 with Guided Notes</h3><p>I compare possible responses to the message and explain the tradeoffs between convenience and verification. Students complete a decision checklist in their guided notes: pause, identify the request, verify through a trusted channel, and choose an appropriate action. They then apply the checklist to a second fictional example.</p></div>
+        <div class="card"><p class="meta">40–45 min · Bookend</p><h3>Lecture Wrapper</h3><p>Students answer three questions: What is one idea you can explain now? What evidence would you check before responding to a suspicious message? What remains unclear? I use the responses to decide what needs a brief review and which examples to revisit in the next class.</p></div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div class="page" id="demo" data-parent="teaching" style="--hue:var(--c6)">
+  <div class="banner"><div class="in"><p class="kicker">Teaching Demonstration · September 22, 2026</p><h1>Assessment vs. grading: how do we know students learned?</h1><p class="sub">A 10-minute lesson for AHE 603, based on Chapter 5, Assessing and Grading Learning.</p></div></div>
+  <div class="in">
+    <div class="block">
+      <div class="sec-head"><p class="intro-label">Recording</p><h2>Watch my teaching recording</h2></div>
+      <figure class="player" id="demo-player">
+        <div class="player-bar"><span class="rec-dot" aria-hidden="true"></span><span>AHE 603 · Teaching demonstration</span><span class="player-dur"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> 10:17</span></div>
+        <div class="player-stage">
+          <video controls preload="none" playsinline poster="video/teaching-poster.jpg" aria-label="Kofi Ampomah teaching recording: Assessment vs. grading"><source src="video/teaching-recording.mp4" type="video/mp4">Your browser does not support embedded video. <a href="video/teaching-recording.mp4">Download the recording</a>.</video>
+          <button type="button" class="player-cover" aria-label="Play the teaching recording, 10 minutes 17 seconds">
+            <span class="pc-btn"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="pc-text"><b>Watch the lesson</b><small>10:17 · Recorded September 22, 2026</small></span>
+          </button>
+        </div>
+        <figcaption class="player-meta">
+          <div><p class="pm-title">Assessment vs. grading: how do we know students learned?</p><p class="pm-sub">A 10-minute lesson with an opening question, a scenario, and a closing check for understanding.</p></div>
+          <div class="player-actions">
+            <a href="video/teaching-recording.mp4" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-external"/></svg> Open in new tab</a>
+            <a href="video/teaching-recording.mp4" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download MP4 · 48.7 MB</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="block grid">
+      <div class="card">
+        <h3>Learning objectives</h3>
+        <ol><li>Distinguish assessment from grading.</li><li>Identify a formative assessment example.</li><li>Explain why formative assessment supports learning.</li></ol>
+      </div>
+      <div class="card">
+        <h3>How I engaged the class</h3>
+        <ul>
+          <li>Opened with a question: if everyone gets a B, what do we know about their learning?</li>
+          <li>Gave students time to think before anyone answered.</li>
+          <li>Used a scenario and a closing multiple-choice check, each followed by “why did you choose that?”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Research I cited</h3>
+        <div class="delta"><div><strong>+9</strong>points, feedback group</div><div><strong>+2</strong>points, control group</div></div>
+        <p class="note" style="margin-top:10px">Improvement on a second exam. Wininger (2005), as summarized in Chapter 5.</p>
+      </div>
+    </div>
+    <div class="block">
+      <h2>My slides</h2>
+      <div class="slides">
+        <figure><img src="slides/s-1.jpg" alt="Title slide: Assessment vs. Grading, how do we know students learned?"><figcaption>1. Title</figcaption></figure>
+        <figure><img src="slides/s-2.jpg" alt="A question for you: suppose everyone in a class receives a B"><figcaption>2. Opening question</figcaption></figure>
+        <figure><img src="slides/s-3.jpg" alt="Three learning objectives"><figcaption>3. Learning objectives</figcaption></figure>
+        <figure><img src="slides/s-4.jpg" alt="Grading asks how did this student perform; assessment asks what was learned and what needs work"><figcaption>4. Grading and assessment answer different questions</figcaption></figure>
+        <figure><img src="slides/s-5.jpg" alt="Formative assessment in three steps: check, interpret, adjust"><figcaption>5. Check, interpret, adjust</figcaption></figure>
+        <figure><img src="slides/s-6.jpg" alt="Apply it: a three-question quiz scenario, grading or formative assessment?"><figcaption>6. Apply it</figcaption></figure>
+        <figure><img src="slides/s-7.jpg" alt="Why formative feedback matters: plus 9 versus plus 2 points"><figcaption>7. Why formative feedback matters</figcaption></figure>
+        <figure><img src="slides/s-8.jpg" alt="Check your understanding: which example best represents formative assessment?"><figcaption>8. Check your understanding</figcaption></figure>
+        <figure><img src="slides/s-9.jpg" alt="Thank you, questions?"><figcaption>9. Questions</figcaption></figure>
+      </div>
+    </div>
+    <div class="block prose">
+      <h2>References</h2>
+      <ul class="note">
+        <li>Barkley, E. F., Howell, C., &amp; Major, C. H. (2025). <i>Engaged teaching: A handbook for college faculty</i> (2nd ed.). K. Patricia Cross Academy.</li>
+        <li>Angelo, T. A., &amp; Cross, K. P. (1993). <i>Classroom assessment techniques</i> (2nd ed.). Jossey-Bass.</li>
+        <li>Suskie, L. (2018). <i>Assessing student learning: A common sense guide</i> (3rd ed.). Jossey-Bass.</li>
+        <li>Wininger, S. R. (2005). Using your tests to teach: Formative summative assessment. <i>Teaching of Psychology, 32</i>(3), 164–166.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- REFLECTIONS -->
+<div class="page" id="reflections" data-parent="evidence" style="--hue:var(--c7)">
+  <div class="banner"><div class="in"><p class="kicker">Reflections</p><h1>What I am learning about teaching</h1></div></div>
+  <div class="in">
+    <div class="block grid">
+      <div class="card">
+        <h3>Reading a syllabus as a student would</h3>
+        <p>I reviewed the syllabus for CSCI 1301, Problem Solving and Algorithm Development, at the University of Minnesota Morris. The instructor values learning, problem solving, and improvement more than grades. Students revise work after feedback, quizzes allow multiple attempts, and major projects include self-assessment.</p>
+        <p>The learning goals map well to the assessments, but the syllabus has no table showing which assignment measures which outcome. As a student, my main worry would be understanding how the final grade is determined.</p>
+        <p><strong>What I carried into my own course:</strong> say plainly how grades are determined, and show the outcome-to-assessment map.</p>
+      </div>
+      <div class="card">
+        <h3>What would I do Monday morning?</h3>
+        <p><strong>The anxious participant</strong> understands the material one-on-one but goes quiet in whole-class discussion. The problem is engagement, not understanding: this student likely lacks the confidence or the means to show what they have learned. I would check in privately to understand what is behind it, then give them lower-stakes ways to contribute, such as writing first or sharing with a partner.</p>
+        <p><strong>The enthusiastic but shallow student</strong> talks often, but assignments reveal misunderstandings. Participation is high, but deep learning is not happening. I would ask whether the work feels easy or hard, and check for missing prerequisite knowledge.</p>
+      </div>
+      <div class="card">
+        <h3>Artificial intelligence in teaching</h3>
+        <p>The UA AI Experience changed how I think about using AI in teaching and learning. The 4D Framework (Discern, Direct, Double-Check, Defend) showed me that responsible use starts with deciding whether AI is appropriate for a task, giving clear instructions, checking the output, and taking responsibility for the final result.</p>
+        <p>As a future instructor, I plan to use AI to support lesson preparation and organization while verifying information, protecting academic integrity, and keeping student learning and human judgment at the center of my teaching.</p>
+        <p class="note">UA AI Experience Legend badge, awarded September 21, 2026.</p>
+      </div>
+    </div>
+    <div class="block prose">
+      <h2>Further development</h2>
+      <ul>
+        <li><strong>Student feedback.</strong> Collect feedback from students who have taken my sections and use it to revise how I teach.</li>
+        <li><strong>Wait time.</strong> After I ask a question, wait and let the class answer before I do.</li>
+        <li><strong>Structure alongside facilitation.</strong> Pair open activities with explicit guidelines, since facilitation alone can leave some students behind.</li>
+        <li><strong>Learning from senior colleagues.</strong> Ask experienced faculty in my area how they teach the topics I am preparing.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="page" id="resources" data-parent="evidence" style="--hue:var(--c8)">
+  <div class="banner"><div class="in"><p class="kicker">Resources</p><h1>My personal learning environment</h1><p class="sub">A personal learning environment is the set of tools, people, and services that support my own learning as a teacher.</p></div></div>
+  <div class="in">
+    <div class="block grid">
+      <div class="card"><h3>People</h3><ul><li>Dr. Jeffrey Carver</li><li>Dr. Gray</li><li>Dr. Le, my advisor</li></ul></div>
+      <div class="card"><h3>Journals</h3><ul><li><i>College Teaching</i></li><li><i>Journal on Excellence in College Teaching</i></li><li><i>Journal of the Scholarship of Teaching and Learning</i></li><li>IEEE publications</li></ul></div>
+      <div class="card"><h3>Conferences</h3><ul><li>Lilly Conference on College Teaching</li><li>The Teaching Professor Conference</li></ul></div>
+      <div class="card"><h3>Books</h3><ul><li><i>McKeachie's Teaching Tips</i></li><li>Zakrajsek, <i>The New Science of Learning</i></li><li>Ambrose et al., <i>How Learning Works</i></li><li>Barkley, Howell &amp; Major, <i>Engaged Teaching</i></li></ul></div>
+      <div class="card"><h3>Online</h3><ul><li>The K. Patricia Cross Academy</li><li>UA AI Experience</li></ul></div>
+    </div>
+    <div class="block">
+      <h2>Class activities in this portfolio</h2>
+      <p>The full list, with dates and links to each piece of work, is on the <a href="#activities">Activities page</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div class="page" id="research" style="--hue:var(--c6)">
+  <div class="banner"><div class="in"><p class="kicker">Research</p><h1>Security and privacy in extensible AI systems</h1><p class="sub">UA-SPECTRAL Lab · The University of Alabama · Advisor: Dr. Tu Le</p></div></div>
+  <div class="in">
+    <div class="block prose">
+      <p>My research examines user security and privacy in extensible AI systems, such as the third-party bots that people add to the platforms they already use. My NDSS 2027 paper measures users’ security and privacy concerns about third-party community bots on Discord; its artifact earned all three NDSS artifact badges. I have also contributed to work on adversarial vulnerability assessment in medical AI.</p>
+      <p>My research interests provide a bridge between technical security and the decisions people make when using a system. In the course I designed, students can examine a community bot, permission request, or AI assistant and ask what data it can access, what the user is told, and what control the user has. These cases connect to the course outcomes on interface evaluation and emerging AI systems, and they show students that technical protections alone do not resolve every user concern.</p>
+    </div>
+    <div class="block">
+      <h2>Selected publications</h2>
+      <ol class="pubs">
+        <li><span class="who">K. Ampomah and T. Le.</span> <span class="ttl">Measuring Users' Security and Privacy Concerns About Third-Party Community Bots on Discord.</span> <i>Network and Distributed System Security (NDSS) Symposium</i>, 2027. <span class="pub-links"><a href="https://arxiv.org/abs/2610.36626">arXiv</a><a href="https://dx.doi.org/10.14722/ndss.2027.230535">Paper</a><a href="https://github.com/ua-spectral/BotLens">Artifact</a><a href="https://doi.org/10.5281/zenodo.23583221">DOI</a></span> <span class="badge">NDSS Artifact Evaluated: Available · Functional · Reproduced</span></li>
+        <li><span class="who">E. Curl, K. Ampomah, M. Erfan, and S. V. Dibbo.</span> <span class="ttl">Attack Success Rate is Not All You Need: A Comprehensive Adversarial Vulnerability Assessment in Medical AI.</span> <i>2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)</i>, pp. 4751–4758, 2026. <span class="pub-links"><a href="https://ieeexplore.ieee.org/document/11788372">Paper</a><a href="https://doi.org/10.1109/smc63593.2026.11788372">DOI</a><a href="https://arxiv.org/abs/2604.16532">Preprint</a></span> <span class="badge">Preprint title: Beyond Attack Success Rate: A Multi-Metric Evaluation of Adversarial Transferability in Medical Imaging Models</span></li>
+        <li><span class="who">K. Ampomah, O. A. Antwi, and A. F. Akwetey.</span> <span class="ttl">Design and Implementation of Coconut Maturity Prediction System Based on Naïve Bayes Classification Algorithm Using Arduino and a Sound Sensor.</span> <i>International Journal of Innovative Science and Research Technology</i>, 9(1), 1246–1255, 2024. <span class="pub-links"><a href="https://doi.org/10.5281/zenodo.10608503">DOI</a></span></li>
+      </ol>
+      <p class="note">Full list on <a href="https://scholar.google.com/citations?user=4Z_7x2EAAAAJ&amp;hl=en">Google Scholar</a> and my <a href="https://ampomah-kofi.github.io/">research website</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CV -->
+<div class="page" id="cv" style="--hue:var(--c8)">
+  <div class="banner"><div class="in"><p class="kicker">Curriculum Vitae</p><h1>Kofi Ampomah</h1><p class="sub">PhD Student in Computer Science · The University of Alabama</p></div></div>
+  <div class="in">
+    <div class="block cv">
+      <p class="center"><a class="btn" href="cv.pdf"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download CV (PDF)</a></p>
+
+      <section><h2>Education</h2>
+        <div class="cv-row"><span class="when">2025–2030 (expected)</span><div><h3>PhD, Computer Science</h3><p>The University of Alabama</p></div></div>
+        <div class="cv-row"><span class="when">2023–2024</span><div><h3>M.Sc., Computer Science</h3><p>University of Ghana, Legon</p></div></div>
+        <div class="cv-row"><span class="when">2018–2022</span><div><h3>B.Sc., Computer Engineering</h3><p>Ghana Communication Technology University, Accra · First Class Honours</p></div></div>
+      </section>
+
+      <section><h2>Teaching experience</h2>
+        <div class="cv-row"><span class="when">2025–2026</span><div><h3>Graduate Teaching Assistant, CS 438/538 Computer Networks</h3><p>The University of Alabama · Led networking labs and graded coursework</p></div></div>
+        <div class="cv-row"><span class="when">2024–2025</span><div><h3>Digital Channels Instructor</h3><p>IPMC Ghana · Digital marketing diploma program</p></div></div>
+        <div class="cv-row"><span class="when">2022–2023</span><div><h3>Teaching Assistant and Data Analyst</h3><p>Ghana Communication Technology University</p></div></div>
+      </section>
+
+      <section><h2>Research experience</h2>
+        <div class="cv-row"><span class="when">2026–present</span><div><h3>Graduate Research Assistant</h3><p>UA-SPECTRAL Lab, The University of Alabama · Advisor: Dr. Tu Le</p></div></div>
+        <div class="cv-row"><span class="when">2024</span><div><h3>LLM Researcher (contract)</h3><p>Datamaker_GH</p></div></div>
+      </section>
+
+      <section><h2>Publications</h2>
+        <p>See <a href="#research">Research</a> for the full citations.</p>
+      </section>
+
+      <section><h2>Professional development in teaching</h2>
+        <div class="cv-row"><span class="when">Fall 2026</span><div><h3>AHE 603, College and University Teaching</h3><p>The University of Alabama</p></div></div>
+        <div class="cv-row"><span class="when">Sep 2026</span><div><h3>UA AI Experience, Legend badge</h3><p>The University of Alabama</p></div></div>
+      </section>
+
+      <section><h2>Honors and awards</h2>
+        <ul class="cv-list">
+          <li>Graduate Research Assistantship / PhD Fellowship, The University of Alabama, 2025–present</li>
+          <li>Member, Upsilon Pi Epsilon Computer Science Honor Society</li>
+          <li>Overall Best ML with Big Data Analytics Student, University of Ghana, 2024</li>
+          <li>Overall Second Best Engineering Graduating Student, GCTU, 2023</li>
+          <li>Innovative Thesis Award, GCTU, 2023</li>
+          <li>Overall Best Engineering Mathematics Student, GCTU, 2022</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact" style="--hue:var(--c3)">
+  <div class="banner"><div class="in"><p class="kicker">Contact</p><h1>Get in touch</h1></div></div>
+  <div class="in">
+    <div class="block contact-layout">
+      <form class="contact-form" id="contact-form" novalidate>
+        <h2>Send a message</h2>
+        <p class="note">Your email app will open with this message ready to send to kampomah@crimson.ua.edu.</p>
+        <div class="field-row">
+          <label>Name<input name="name" type="text" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <label>Reason for contact<select name="topic"><option>Faculty position or interview</option><option>Teaching collaboration</option><option>Research collaboration</option><option>Student question</option><option>Other</option></select></label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn" type="submit">Send message <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="social-panel" aria-labelledby="social-heading">
+        <h2 id="social-heading">Find me online</h2>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/kofi-ampomah-306771189/" style="--brand:#0a66c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><b>LinkedIn</b>Professional profile</span></a></li>
+          <li><a href="https://github.com/Ampomah-Kofi" style="--brand:#24292f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg><span><b>GitHub</b>github.com/Ampomah-Kofi</span></a></li>
+          <li><a href="https://scholar.google.com/citations?user=4Z_7x2EAAAAJ&amp;hl=en" style="--brand:#4285f4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27A7.5 7.5 0 0 0 12 9.5a7.5 7.5 0 0 0-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span><b>Google Scholar</b>Publications and citations</span></a></li>
+          <li><a href="https://ampomah-kofi.github.io/" style="--brand:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg><span><b>Research website</b>ampomah-kofi.github.io</span></a></li>
+          <li><a href="mailto:kampomah@crimson.ua.edu" style="--brand:#9e1b32"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span><b>Email</b>kampomah@crimson.ua.edu</span></a></li>
+        </ul>
+        <p class="note">Department of Computer Science · The University of Alabama · Tuscaloosa, AL</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer><div class="in">© 2026 Kofi Ampomah · Teaching Portfolio · The University of Alabama · <a href="mailto:kampomah@crimson.ua.edu">kampomah@crimson.ua.edu</a> · <a href="https://ampomah-kofi.github.io/">Research website</a> · <a href="https://scholar.google.com/citations?user=4Z_7x2EAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/Ampomah-Kofi">GitHub</a><div class="footer-social"><a href="https://www.linkedin.com/in/kofi-ampomah-306771189/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/Ampomah-Kofi" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://scholar.google.com/citations?user=4Z_7x2EAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27A7.5 7.5 0 0 0 12 9.5a7.5 7.5 0 0 0-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a><a href="https://ampomah-kofi.github.io/" aria-label="Research website"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg></a><a href="mailto:kampomah@crimson.ua.edu" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></a></div></div></footer>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var links=[].slice.call(document.querySelectorAll('#menu a'));
+  function show(){
+    var skip=location.hash==='#main-content';
+    var current=document.querySelector('.page.show');
+    var id=skip?(current?current.id:'home'):(location.hash||'#home').slice(1);
+    var target=document.getElementById(id);
+    if(target && !target.classList.contains('page')){var owner=target.closest('.page');if(owner)id=owner.id;}
+    if(!pages.some(function(p){return p.id===id;})) id='home';
+    pages.forEach(function(p){p.classList.toggle('show',p.id===id)});
+    var pg=document.getElementById(id), section=pg.getAttribute('data-parent')||id;
+    links.forEach(function(a){var active=a.getAttribute('href')==='#'+section;a.classList.toggle('on',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.title=(id==='home'?'Kofi Ampomah Teaching Portfolio':pg.querySelector('h1').textContent+' | Kofi Ampomah');
+    var bar=document.querySelector('.bar');
+    bar.style.setProperty('--hue',pg.style.getPropertyValue('--hue')||'var(--c1)');
+    bar.classList.remove('open'); var bg=document.getElementById('burger'); bg.setAttribute('aria-expanded','false'); bg.textContent='Menu';
+    window.scrollTo(0,0);
+    if(skip)document.getElementById('main-content').focus();
+    else if(location.hash){var focusTarget=target&&target!==pg?target:pg.querySelector('h1');focusTarget.setAttribute('tabindex','-1');focusTarget.focus({preventScroll:true});if(target&&target!==pg)target.scrollIntoView({block:'start'});}
+  }
+  // "Back to" link at the top of every sub-page (pages with data-parent)
+  pages.forEach(function(p){
+    var parent=p.getAttribute('data-parent'); if(!parent) return;
+    var label=document.querySelector('#menu a[href="#'+parent+'"]').textContent;
+    var back=document.createElement('p'); back.className='back';
+    back.innerHTML='<a href="#'+parent+'"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back to '+label+'</a>';
+    var inner=p.querySelector(':scope > .in'); if(inner) inner.insertBefore(back,inner.firstChild);
+  });
+  // Guide readers through each group of teaching portfolio materials.
+  [['course','class','lecture','demo'],['inventories','activities','reflections','resources']].forEach(function(group){
+    group.forEach(function(id,i){
+      var page=document.getElementById(id),inner=page.querySelector(':scope > .in');
+      var trail=document.createElement('nav');trail.className='section-trail';trail.setAttribute('aria-label','Related portfolio pages');
+      if(i>0)add(group[i-1],'Previous: ');
+      if(i<group.length-1)add(group[i+1],'Next: ');
+      function add(target,prefix){var a=document.createElement('a');a.href='#'+target;a.textContent=prefix+document.getElementById(target).querySelector('.kicker').textContent.split(' ? ')[0];trail.appendChild(a);}
+      inner.appendChild(trail);
+    });
+  });
+  document.getElementById('burger').addEventListener('click',function(){var b=document.querySelector('.bar'),o=b.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'Close':'Menu';});
+  [].forEach.call(document.querySelectorAll('table'),function(t){
+    var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute('data-label',h[i]);});});
+  });
+  var root=document.documentElement, btn=document.getElementById('mode');
+  function isDark(){var t=root.getAttribute('data-theme'); return t? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode';}
+  try{var saved=localStorage.getItem('mode'); if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){var next=isDark()?'light':'dark'; root.setAttribute('data-theme',next); try{localStorage.setItem('mode',next);}catch(e){} label();});
+  label();
+  document.getElementById('print').addEventListener('click',function(){window.print();});
+  document.getElementById('n-done').textContent=document.querySelectorAll('.act:not(.soon)').length;
+  document.getElementById('bento-acts').textContent=document.querySelectorAll('.act:not(.soon)').length;
+(function(){var stats=document.querySelectorAll('.t-stat strong');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,end=parseInt(el.textContent,10)||0,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.5});stats.forEach(function(s){io.observe(s);});})();
+  var soon=document.querySelectorAll('.act.soon').length, ns=document.getElementById('n-soon');
+  ns.textContent=soon; ns.parentNode.hidden=!soon;
+  document.documentElement.classList.add('js');
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),fine=window.matchMedia('(hover:hover) and (pointer:fine)');
+  var observer=null,seen=new WeakSet(),active=new Set();
+  function reveal(el,delay){
+    if(reduced.matches||!el.animate||seen.has(el))return;
+    seen.add(el);
+    var animation=el.animate([{opacity:0,translate:'0 36px',scale:'.96'},{opacity:1,translate:'0 0',scale:'1'}],{duration:800,delay:delay||0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    active.add(animation);animation.onfinish=function(){active.delete(animation);};animation.oncancel=function(){active.delete(animation);};
+  }
+  function observePage(){
+    if(observer)observer.disconnect();
+    active.forEach(function(a){a.cancel();});active.clear();
+    if(reduced.matches||!('IntersectionObserver' in window))return;
+    var page=document.querySelector('.page.show');if(!page)return;
+    var hero=page.querySelector('.hero-layout');
+    if(hero){hero.querySelectorAll('.kicker,h1,.sub,.hero-welcome,.cta,.hero-caption').forEach(function(el,i){reveal(el,i*65);});reveal(hero.querySelector('.hero-portrait'),100);}
+    else{page.querySelectorAll('.banner .kicker,.banner h1,.banner .sub').forEach(function(el,i){reveal(el,i*55);});}
+    observer=new IntersectionObserver(function(entries){var visible=entries.filter(function(e){return e.isIntersecting;});visible.forEach(function(entry,i){reveal(entry.target,Math.min(i,3)*55);observer.unobserve(entry.target);});},{threshold:.08});
+    page.querySelectorAll('.card,.tile,.section-intro,.home-intro,.featured-recording,.application-overview,.practice-panel,.work-preview').forEach(function(el){observer.observe(el);});
+  }
+  document.querySelectorAll('.home a.card').forEach(function(card){card.addEventListener('pointermove',function(e){if(reduced.matches||!fine.matches)return;var r=card.getBoundingClientRect();card.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');card.style.setProperty('--pointer-y',(e.clientY-r.top)+'px');});});
+  var progress=document.querySelector('.reading-progress'),queued=false;
+  function update(){var max=document.documentElement.scrollHeight-window.innerHeight;if(progress)progress.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,window.scrollY/max)):0)+')';queued=false;}
+  window.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('hashchange',function(){observePage();update();});
+  if(reduced.addEventListener)reduced.addEventListener('change',function(){seen=new WeakSet();observePage();});
+  window.addEventListener('beforeprint',function(){active.forEach(function(a){a.cancel();});});
+  observePage();update();
+})();
+</script>
+<script>
+(function(){
+  var home=document.querySelector('#home .portfolio-heading');
+  var search=document.createElement('div');search.className='portfolio-search';
+  search.innerHTML='<label for="portfolio-search-input">Find something in my portfolio</label><div class="search-controls"><input id="portfolio-search-input" type="search" placeholder="Try phishing, teaching philosophy, or AI" autocomplete="off" aria-controls="portfolio-search-results"><button type="button">Clear</button></div><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results" id="portfolio-search-results" hidden></ul>';
+  home.insertAdjacentElement('afterend',search);
+  var input=search.querySelector('input'),clear=search.querySelector('button'),results=search.querySelector('ul'),status=search.querySelector('[role=status]');
+  var pages=Array.from(document.querySelectorAll('.page')).filter(function(p){return p.id!=='home';}).map(function(p){var title=p.querySelector('h1').textContent;var sub=p.querySelector('.sub');return{id:p.id,title:title,description:sub?sub.textContent:((p.querySelector('.prose p')||p.querySelector('.card p')||p.querySelector('.kicker')).textContent),text:p.textContent.toLowerCase()};});
+  function find(){var query=input.value.trim().toLowerCase();results.replaceChildren();results.hidden=!query;status.textContent='';if(!query)return;var words=query.split(/\s+/);var matches=pages.filter(function(p){return words.every(function(w){return p.text.indexOf(w)!==-1;});}).sort(function(a,b){return Number(b.title.toLowerCase().includes(query))-Number(a.title.toLowerCase().includes(query));});status.textContent=matches.length?(matches.length+' matching '+(matches.length===1?'section':'sections')):'No matching sections. Try a broader term such as teaching, privacy, or course.';matches.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('span');a.href='#'+p.id;title.textContent=p.title;desc.textContent=p.description.length>170?p.description.slice(0,167)+'...':p.description;a.append(title,desc);li.appendChild(a);results.appendChild(li);});}
+  input.addEventListener('input',find);clear.addEventListener('click',function(){input.value='';find();input.focus();});input.addEventListener('keydown',function(e){if(e.key==='Escape'){input.value='';find();}});
+  var acts=document.querySelector('#activities .acts'),filter=document.createElement('div');filter.className='activity-filters';filter.setAttribute('role','group');filter.setAttribute('aria-label','Filter class activities');var report=document.createElement('p');report.className='activity-status';report.setAttribute('role','status');var cards=Array.from(acts.querySelectorAll('.act'));
+  [['all','All activities'],['documented','Documented'],['planned','Planned']].forEach(function(option){var button=document.createElement('button');button.type='button';button.className='activity-filter';button.textContent=option[1];button.setAttribute('aria-pressed',option[0]==='all'?'true':'false');button.addEventListener('click',function(){filter.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===button?'true':'false');});var count=0;cards.forEach(function(card){var planned=card.classList.contains('soon'),visible=option[0]==='all'||(option[0]==='planned'?planned:!planned);card.hidden=!visible;if(visible)count++;});report.textContent='Showing '+count+' '+option[1].toLowerCase()+'.';});filter.appendChild(button);});acts.before(filter,report);report.textContent='Showing all '+cards.length+' activities.';
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('contact-form');if(!f)return;
+  var status=f.querySelector('.form-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=null;
+    ['name','email','message'].forEach(function(n){var el=f.elements[n];var ok=el.value.trim()!==''&&(n!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
+    if(bad){status.className='form-status err';status.textContent='Please fill in your name, a valid email, and a message.';bad.focus();return;}
+    var subject=f.elements.topic.value+' from '+f.elements.name.value.trim();
+    var body=f.elements.message.value.trim()+'\n\n'+f.elements.name.value.trim()+'\n'+f.elements.email.value.trim();
+    window.location.href='mailto:kampomah@crimson.ua.edu?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    status.className='form-status';status.textContent='Opening your email app. If nothing happens, write to kampomah@crimson.ua.edu.';
+  });
+})();
+</script>
+<script>
+(function(){
+  var p=document.getElementById('demo-player');if(!p)return;
+  var v=p.querySelector('video'),c=p.querySelector('.player-cover');
+  c.addEventListener('click',function(){p.classList.add('playing');v.focus();var r=v.play();if(r&&r.catch)r.catch(function(){});});
+  v.addEventListener('ended',function(){p.classList.remove('playing');});
+  window.addEventListener('hashchange',function(){if(!v.paused)v.pause();});
+})();
+</script>
+</body>
+</html>
