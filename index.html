@@ -835,6 +835,40 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
 .signature .card{display:flex;flex-direction:column}
 @media(max-width:900px){.signature{grid-template-columns:1fr!important}}
 </style>
+<style id="principles-style">
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:960px;margin:0 auto 28px}
+.pr{position:relative;padding:24px 24px 22px;border-radius:22px;background:color-mix(in srgb,var(--c) 55%,var(--bg))}
+.pr:nth-child(1){--c:var(--lime,#d9f99d)}.pr:nth-child(2){--c:var(--sky,#bae6fd)}.pr:nth-child(3){--c:var(--violet,#ddd6fe)}
+.pr-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:.95rem;margin-bottom:12px}
+.pr h3{margin:0 0 6px;font-size:1.25rem}
+.pr p{margin:0;font-size:.95rem;color:var(--muted);line-height:1.55}
+:root[data-theme=dark] .pr{background:color-mix(in srgb,var(--c) 14%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+:root[data-theme=dark] .pr-n{background:var(--c);color:#0e1111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pr{background:color-mix(in srgb,var(--c) 14%,var(--tile));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}:root:not([data-theme=light]) .pr-n{background:var(--c);color:#0e1111}}
+@media(max-width:760px){.principles{grid-template-columns:1fr}}
+@media print{.principles{display:none}}
+</style>
+<style id="cv-page">
+.cv2{max-width:900px;margin-inline:auto}
+.cv2-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.cv2-actions .btn.ghost{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.cv2 section{margin-bottom:34px}
+.cv2 h2{font-size:clamp(1.3rem,2.2vw,1.6rem);margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);letter-spacing:-.01em}
+.cv2-item{margin-bottom:16px}
+.cv2-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.cv2-head h3{margin:0;font-size:1.06rem;font-weight:700}
+.cv2-head span{font-size:.92rem;font-style:italic;color:var(--muted);white-space:nowrap}
+.cv2-sub{margin:2px 0 4px;font-style:italic;color:var(--muted);font-size:.95rem}
+.cv2-item p{margin:2px 0}
+.cv2 ul{margin:4px 0 0;padding-left:20px}.cv2 ul li{margin-bottom:3px}
+.cv2-list{list-style:none;padding:0!important}
+.cv2-list li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.cv2-list li span{flex-shrink:0;font-style:italic;color:var(--muted);font-size:.92rem}
+.cv2-pubs{padding-left:22px}.cv2-pubs li{margin-bottom:10px}
+.pdf-frame{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#525659;height:min(80vh,1000px)}
+.pdf-frame iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.cv2-head span{white-space:normal}.cv2-list li{flex-direction:column;gap:2px}.pdf-frame{height:60vh}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-book-marked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-message-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol><symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol><symbol id="i-presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5v15l12.5-7.5z"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol></svg>
@@ -910,7 +944,7 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
     <div class="block about">
       <img class="avatar" src="photo.jpg" alt="Portrait of Kofi Ampomah" width="200" height="200">
       <div class="prose">
-        <p>I am a PhD student in Computer Science at the University of Alabama, where I have served as a graduate teaching assistant for CS 438/538, Computer Networks. I hold a B.Sc. in Computer Engineering from Ghana Communication Technology University and an M.Sc. in Computer Science from the University of Ghana.</p>
+        <p>I am a PhD student in Computer Science at the University of Alabama, where I have served as a graduate teaching assistant for CS 438/538, Computer Communications and Networks. I hold a B.Sc. in Computer Engineering from Ghana Communication Technology University and an M.Sc. in Computer Science from the University of Ghana.</p>
         <p>My research focuses on protecting user security and privacy in extensible AI systems. That work keeps reminding me that security depends on people as much as on technology, and it is the reason I designed the course in this portfolio, Usable Security and Privacy. My first-author paper on users’ security and privacy concerns about third-party Discord bots will appear at the <a href="#research">NDSS Symposium 2027</a>.</p>
         <p>My teaching interests include computer networks, usable security and privacy, and human-centered approaches to computing. I see myself as a facilitator. I want students to connect technical concepts to practical decisions through hands-on work, clear explanations, and constructive feedback, and I consider a topic learned when students can say it back in their own way, with confidence.</p>
         <p>This portfolio presents my teaching philosophy, a course I designed, sample lesson plans, and a recorded teaching demonstration. I developed it through AHE 603, College and University Teaching, at the University of Alabama in Fall 2026.</p>
@@ -975,9 +1009,9 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
     <section class="block t-sec" id="teaching-experience" aria-labelledby="xp-heading">
       <div class="sec-head"><p class="intro-label">Experience</p><h2 id="xp-heading">Teaching experience</h2></div>
       <ol class="xp">
-        <li><p class="xp-when">Aug 2025 – May 2026</p><div class="xp-card"><h3>Graduate Teaching Assistant</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> CS 438/538 Computer Networks · The University of Alabama</p><p>Led hands-on networking labs and graded labs, quizzes, and assignments with standardized rubrics and written feedback.</p><ul class="chips"><li>TCP/IP</li><li>Ping</li><li>Traceroute</li><li>Routing</li><li>DNS</li><li>HTTP</li><li>Wireshark</li><li>Linux</li></ul></div></li>
+        <li><p class="xp-when">Aug 2025 – May 2026</p><div class="xp-card"><h3>Graduate Teaching Assistant</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> CS 438/538 Computer Communications and Networks · The University of Alabama</p><p>Led hands-on networking labs and graded labs, quizzes, and assignments with standardized rubrics and written feedback.</p><ul class="chips"><li>TCP/IP</li><li>Ping</li><li>Traceroute</li><li>Routing</li><li>DNS</li><li>HTTP</li><li>Wireshark</li><li>Linux</li></ul></div></li>
         <li><p class="xp-when">Jul 2024 – Jul 2025</p><div class="xp-card"><h3>Digital Channels Instructor</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> Diploma in Digital Marketing · IPMC Ghana</p><p>Taught three cohorts through interactive lectures, practical workshops, and one-on-one mentorship, and supervised scenario-based student projects.</p><ul class="chips"><li>Website design</li><li>SEO</li><li>Social media marketing</li><li>Analytics</li></ul></div></li>
-        <li><p class="xp-when">Jul 2022 – Sep 2023</p><div class="xp-card"><h3>Teaching Assistant and Data Analyst</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> Ghana Communication Technology University</p></div></li>
+        <li><p class="xp-when">Jul 2022 – Sep 2023</p><div class="xp-card"><h3>Teaching Assistant and Data Analyst</h3><p class="xp-where"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg> Ghana Communication Technology University</p><p>Delivered assignment grading, lab instruction, and one-on-one mentorship across engineering and computing courses.</p></div></li>
       </ol>
     </section>
   </div>
@@ -1086,6 +1120,11 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
   <div class="banner"><div class="in"><p class="kicker">Teaching Philosophy</p><h1>Students have learned it when they can say it back in their own way</h1></div></div>
   <div class="in">
     <div class="block">
+      <div class="principles noprint" aria-label="My teaching in three principles">
+        <div class="pr"><span class="pr-n">1</span><h3>Say it back</h3><p>Students show they have learned an idea when they can explain it in their own words and apply it with confidence.</p></div>
+        <div class="pr"><span class="pr-n">2</span><h3>Build on what they know</h3><p>Each class starts from what students already understand and treats the new material as an upgrade to it.</p></div>
+        <div class="pr"><span class="pr-n">3</span><h3>Guide through feedback</h3><p>I act as a facilitator, guiding students' project work through back-and-forth feedback.</p></div>
+      </div>
       <article class="sheet">
         <header>
           <p class="doc">Statement of Teaching Philosophy</p>
@@ -1476,7 +1515,7 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
     <div class="block">
       <h2>Selected publications</h2>
       <ol class="pubs">
-        <li><span class="who">K. Ampomah and T. Le.</span> <span class="ttl">Measuring Users' Security and Privacy Concerns About Third-Party Community Bots on Discord.</span> <i>Network and Distributed System Security (NDSS) Symposium</i>, 2027. <span class="pub-links"><a href="https://arxiv.org/abs/2610.36626">arXiv</a><a href="https://dx.doi.org/10.14722/ndss.2027.230535">Paper</a><a href="https://github.com/ua-spectral/BotLens">Artifact</a><a href="https://doi.org/10.5281/zenodo.23583221">DOI</a></span> <span class="badge">NDSS Artifact Evaluated: Available · Functional · Reproduced</span></li>
+        <li><span class="who">K. Ampomah and T. Le.</span> <span class="ttl">Measuring Users' Security and Privacy Concerns About Third-Party Community Bots on Discord.</span> <i>Network and Distributed System Security (NDSS) Symposium</i>, 2027. <span class="pub-links"><a href="https://arxiv.org/abs/2610.36626">arXiv</a><a href="https://github.com/ua-spectral/BotLens">Artifact</a><a href="https://doi.org/10.5281/zenodo.23583221">DOI</a></span> <span class="badge">NDSS Artifact Evaluated: Available · Functional · Reproduced</span></li>
         <li><span class="who">E. Curl, K. Ampomah, M. Erfan, and S. V. Dibbo.</span> <span class="ttl">Attack Success Rate is Not All You Need: A Comprehensive Adversarial Vulnerability Assessment in Medical AI.</span> <i>2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)</i>, pp. 4751–4758, 2026. <span class="pub-links"><a href="https://ieeexplore.ieee.org/document/11788372">Paper</a><a href="https://doi.org/10.1109/smc63593.2026.11788372">DOI</a><a href="https://arxiv.org/abs/2604.16532">Preprint</a></span> <span class="badge">Preprint title: Beyond Attack Success Rate: A Multi-Metric Evaluation of Adversarial Transferability in Medical Imaging Models</span></li>
         <li><span class="who">K. Ampomah, O. A. Antwi, and A. F. Akwetey.</span> <span class="ttl">Design and Implementation of Coconut Maturity Prediction System Based on Naïve Bayes Classification Algorithm Using Arduino and a Sound Sensor.</span> <i>International Journal of Innovative Science and Research Technology</i>, 9(1), 1246–1255, 2024. <span class="pub-links"><a href="https://doi.org/10.5281/zenodo.10608503">DOI</a></span></li>
       </ol>
@@ -1487,46 +1526,87 @@ table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
 
 <!-- CV -->
 <div class="page" id="cv" style="--hue:var(--c8)">
-  <div class="banner"><div class="in"><p class="kicker">Curriculum Vitae</p><h1>Kofi Ampomah</h1><p class="sub">PhD Student in Computer Science · The University of Alabama</p></div></div>
+  <div class="banner"><div class="in"><p class="kicker">Curriculum Vitae</p><h1>Kofi Ampomah</h1><p class="sub">PhD Student in Computer Science · Usable Security and Privacy · AI Security</p></div></div>
   <div class="in">
-    <div class="block cv">
-      <p class="center"><a class="btn" href="cv.pdf"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download CV (PDF)</a></p>
+    <div class="block cv2">
+      <p class="cv2-actions"><a class="btn" href="cv.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download CV (PDF)</a><a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-external"/></svg> Open PDF in new tab</a></p>
 
-      <section><h2>Education</h2>
-        <div class="cv-row"><span class="when">2025–2030 (expected)</span><div><h3>PhD, Computer Science</h3><p>The University of Alabama</p></div></div>
-        <div class="cv-row"><span class="when">2023–2024</span><div><h3>M.Sc., Computer Science</h3><p>University of Ghana, Legon</p></div></div>
-        <div class="cv-row"><span class="when">2018–2022</span><div><h3>B.Sc., Computer Engineering</h3><p>Ghana Communication Technology University, Accra · First Class Honours</p></div></div>
+      <section><h2>Research interests</h2>
+        <p>How people interact with and trust extensible AI systems, with a focus on auditing and improving how these platforms protect user security and privacy by default. Dissertation: <em>Protecting User Security and Privacy in Third-Party and AI Extension Ecosystems.</em></p>
+        <p><strong>Teaching interests:</strong> computer networks, usable security and privacy, and human-centered approaches to computing.</p>
       </section>
 
-      <section><h2>Teaching experience</h2>
-        <div class="cv-row"><span class="when">2025–2026</span><div><h3>Graduate Teaching Assistant, CS 438/538 Computer Networks</h3><p>The University of Alabama · Led networking labs and graded coursework</p></div></div>
-        <div class="cv-row"><span class="when">2024–2025</span><div><h3>Digital Channels Instructor</h3><p>IPMC Ghana · Digital marketing diploma program</p></div></div>
-        <div class="cv-row"><span class="when">2022–2023</span><div><h3>Teaching Assistant and Data Analyst</h3><p>Ghana Communication Technology University</p></div></div>
+      <section><h2>Education</h2>
+        <div class="cv2-item"><div class="cv2-head"><h3>The University of Alabama</h3><span>Tuscaloosa, AL</span></div><p class="cv2-sub">PhD in Computer Science, Aug 2025 – Dec 2030 (expected)</p><p>Advisor: Asst. Prof. Tu Le, UA SPECTRAL Lab. GPA: 4.00/4.00.</p></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>University of Ghana</h3><span>Accra, Ghana</span></div><p class="cv2-sub">MS in Computer Science, Aug 2024</p><p>Overall Best Machine Learning with Big Data Analytics Student.</p></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Ghana Communication Technology University</h3><span>Accra, Ghana</span></div><p class="cv2-sub">BS in Computer Engineering, Jul 2022</p><p>First Class Honours. Thesis: coconut maturity prediction using Naive Bayes classification, Arduino, and acoustic sensing.</p></div>
+      </section>
+
+      <section><h2>Teaching and mentoring experience</h2>
+        <div class="cv2-item"><div class="cv2-head"><h3>Graduate Teaching Assistant</h3><span>Aug 2025 – May 2026</span></div><p class="cv2-sub">CS 438/538, Computer Communications and Networks · The University of Alabama</p><ul><li>Delivered lab instruction, office hours, and grading under Prof. Yang Xiao for undergraduate and graduate sections.</li><li>Led hands-on labs on TCP/IP, routing, DNS, HTTP, Wireshark analysis, and Linux systems, grading with standardized rubrics and written feedback.</li></ul></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Digital Channels Instructor</h3><span>Jul 2024 – Jul 2025</span></div><p class="cv2-sub">Diploma in Digital Marketing · IPMC Ghana</p><ul><li>Taught three cohorts through interactive lectures, practical workshops, and one-on-one mentorship, and supervised scenario-based student projects.</li></ul></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Teaching Assistant</h3><span>2022 – 2023</span></div><p class="cv2-sub">Ghana Communication Technology University</p><ul><li>Delivered assignment grading, lab instruction, and one-on-one mentorship across engineering and computing courses.</li></ul></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Judge, Alabama Robotics Competition</h3><span>2026</span></div><p class="cv2-sub">Alabama</p><ul><li>Assessed student robotics projects against technical and design rubrics and delivered written evaluations as a competition judge.</li></ul></div>
       </section>
 
       <section><h2>Research experience</h2>
-        <div class="cv-row"><span class="when">2026–present</span><div><h3>Graduate Research Assistant</h3><p>UA-SPECTRAL Lab, The University of Alabama · Advisor: Dr. Tu Le</p></div></div>
-        <div class="cv-row"><span class="when">2024</span><div><h3>LLM Researcher (contract)</h3><p>Datamaker_GH</p></div></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Graduate Research and Teaching Assistant</h3><span>Aug 2025 – Present</span></div><p class="cv2-sub">UA SPECTRAL Lab, The University of Alabama · Advisor: Asst. Prof. Tu Le</p><ul><li>Designed and led BotLens, the first large-scale privacy-auditing framework for third-party social-platform bots, analyzing 23,102 Discord bots and 183,142 user reviews; paper accepted at NDSS 2027 (acceptance rate about 14%).</li><li>Developed a 31-theme security and privacy taxonomy and an automated evidence-validation pipeline for reproducible auditing across thousands of bots.</li><li>Investigating privacy disclosures, user trust, and security risks in extensible AI ecosystems, with emphasis on MCP marketplaces and AI-agent tooling.</li></ul></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Large Language Model Researcher</h3><span>Jan 2024 – May 2024</span></div><p class="cv2-sub">Datamaker Ghana</p><ul><li>Applied structured labeling, validation, and quality-assurance protocols to multilingual LLM training datasets, with full audit trails for data and annotation issues.</li></ul></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>Graduate Researcher</h3><span>2023 – 2024</span></div><p class="cv2-sub">University of Ghana</p><ul><li>Predicted student academic performance in computer science education, using exploratory data analysis and artificial neural networks to identify at-risk learners.</li></ul></div>
       </section>
 
       <section><h2>Publications</h2>
-        <p>See <a href="#research">Research</a> for the full citations.</p>
+        <ol class="cv2-pubs">
+          <li><strong>K. Ampomah</strong> and T. Le. Measuring Users' Security and Privacy Concerns About Third-Party Community Bots on Discord. <em>Network and Distributed System Security (NDSS) Symposium</em>, 2027.</li>
+          <li>E. Curl, <strong>K. Ampomah</strong>, M. Erfan, and S. V. Dibbo. Attack Success Rate is Not All You Need: A Comprehensive Adversarial Vulnerability Assessment in Medical AI. <em>2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)</em>, pp. 4751–4758, 2026.</li>
+          <li><strong>K. Ampomah</strong>, O. A. Antwi, and A. F. Akwetey. Design and Implementation of Coconut Maturity Prediction System Based on Naive Bayes Classification Algorithm Using Arduino and a Sound Sensor. <em>International Journal of Innovative Science and Research Technology</em>, 9(1), 2024.</li>
+        </ol>
+        <p class="note">Links to papers, artifacts, and DOIs are on the <a href="#research">Research</a> page.</p>
       </section>
 
       <section><h2>Professional development in teaching</h2>
-        <div class="cv-row"><span class="when">Fall 2026</span><div><h3>AHE 603, College and University Teaching</h3><p>The University of Alabama</p></div></div>
-        <div class="cv-row"><span class="when">Sep 2026</span><div><h3>UA AI Experience, Legend badge</h3><p>The University of Alabama</p></div></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>AHE 603, College and University Teaching</h3><span>Fall 2026</span></div><p class="cv2-sub">The University of Alabama</p></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>UA AI Experience, Legend badge</h3><span>Sep 2026</span></div><p class="cv2-sub">The University of Alabama</p></div>
       </section>
 
       <section><h2>Honors and awards</h2>
-        <ul class="cv-list">
-          <li>Graduate Research Assistantship / PhD Fellowship, The University of Alabama, 2025–present</li>
-          <li>Member, Upsilon Pi Epsilon Computer Science Honor Society</li>
-          <li>Overall Best ML with Big Data Analytics Student, University of Ghana, 2024</li>
-          <li>Overall Second Best Engineering Graduating Student, GCTU, 2023</li>
-          <li>Innovative Thesis Award, GCTU, 2023</li>
-          <li>Overall Best Engineering Mathematics Student, GCTU, 2022</li>
+        <ul class="cv2-list">
+          <li>Inducted Member, Upsilon Pi Epsilon International Honor Society for the Computing and Information Disciplines <span>Mar 2026</span></li>
+          <li>Overall Best Machine Learning with Big Data Analytics Student, University of Ghana <span>2024</span></li>
+          <li>Overall Second Best Engineering Graduating Student, Faculty of Engineering, GCTU <span>2023</span></li>
+          <li>Innovative Thesis Award, Faculty of Engineering, GCTU <span>2023</span></li>
+          <li>Overall Best Engineering Mathematics Student, Faculty of Engineering, GCTU <span>2022</span></li>
+          <li>Government of Ghana Scholarship Award <span>2022</span></li>
+          <li>Engineering Student Association Scholarship, GCTU <span>2021 – 2022</span></li>
+          <li>Newmont Gold Corp Development Foundation Scholarship <span>2018 – 2021</span></li>
         </ul>
+      </section>
+
+      <section><h2>Service, outreach, and leadership</h2>
+        <ul class="cv2-list">
+          <li>Volunteer, Moundville Native American Festival, Moundville Archaeological Park <span>Oct 2026</span></li>
+          <li>Volunteer, Mobile Food Pantry, Tuscaloosa's One Place Family Resource Center <span>Aug 2026</span></li>
+          <li>Final Year Project Defense Coordinator, Ghana Communication Technology University <span>2023</span></li>
+          <li>Volunteer, Graduation and Matriculation Ceremonies, GCTU <span>2022 – 2023</span></li>
+          <li>President, Ghana Institute of Engineering, GCTU student chapter <span>2022</span></li>
+          <li>Website Manager, Engineering Student Association, GCTU <span>2021</span></li>
+        </ul>
+      </section>
+
+      <section><h2>Selected projects</h2>
+        <div class="cv2-item"><div class="cv2-head"><h3>MCP Marketplace Privacy-Label Validator</h3><span>Aug 2026 – Present</span></div><p>An automated tool that audits privacy-label completeness and consistency across AI-agent marketplaces, flagging gaps in collection, sharing, retention, encryption, and deletion disclosures.</p></div>
+        <div class="cv2-item"><div class="cv2-head"><h3>KAA HealthShield NIST CSF 2.0 Assessment</h3><span>Aug 2026</span></div><p>An end-to-end NIST CSF 2.0 cyber risk assessment for a simulated healthcare organization, from asset inventory and risk scenarios to a POA&amp;M and executive summary.</p></div>
+      </section>
+
+      <section><h2>Memberships, certificates, and skills</h2>
+        <p><strong>Memberships:</strong> Upsilon Pi Epsilon; National Society of Black Engineers (NSBE), University of Alabama chapter; ACM; IEEE; Ghana Institute of Engineering; Internet Society, Ghana chapter.</p>
+        <p><strong>Certificates:</strong> Google Cybersecurity, IBM Data Science, Google Project Management, and Google IT Support Professional Certificates (Coursera, 2024).</p>
+        <p><strong>Technical tools:</strong> Python, SQL, Git, Docker, Wireshark, Excel, and PowerPoint.</p>
+      </section>
+
+      <section class="cv2-pdf noprint"><h2>CV document</h2>
+        <div class="pdf-frame"><iframe src="cv.pdf#view=FitH" title="Kofi Ampomah CV (PDF)" loading="lazy"></iframe></div>
+        <p class="note">If the document does not display on your device, <a href="cv.pdf" target="_blank" rel="noopener">open the PDF directly</a>.</p>
       </section>
     </div>
   </div>
