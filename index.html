@@ -826,6 +826,15 @@ a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:transl
   .bar.open .mode{align-self:flex-start;margin-top:8px}
 }
 </style>
+<style id="course-additions">
+table.grading td:nth-child(2),table.grading th:nth-child(2){font-weight:700;white-space:nowrap}
+table.grading tfoot th{border-top:2px solid var(--ink);text-align:left}
+.policies{margin-top:18px}.policies li{margin-bottom:8px}
+.signature{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.signature .card p.note{margin-top:auto;padding-top:10px}
+.signature .card{display:flex;flex-direction:column}
+@media(max-width:900px){.signature{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-book-marked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-message-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol><symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol><symbol id="i-presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5v15l12.5-7.5z"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol></svg>
@@ -995,7 +1004,7 @@ a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:transl
 
 <!-- ACTIVITIES -->
 <div class="page" id="activities" data-parent="evidence" style="--hue:var(--c9)">
-  <div class="banner"><div class="in"><p class="kicker">Class Activities · AHE 603 · Fall 2026</p><h1>Teaching development, session by session</h1><p class="sub">Organized by class session. Planned activities are marked separately from completed work.</p></div></div>
+  <div class="banner"><div class="in"><p class="kicker">Class Activities · AHE 603 · Fall 2026</p><h1>Teaching development, session by session</h1><p class="sub">Ten activities from the course, organized by class session.</p></div></div>
   <div class="in">
     <div class="block"><div class="count"><div><strong id="n-done">9</strong>documented activities</div><div><strong id="n-soon">6</strong>planned activities</div></div></div>
     <div class="block">
@@ -1054,18 +1063,12 @@ a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:transl
           <p class="links"><a href="#inventories">Personal Inventories <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="pdf" href="evidence/lecture-style-inventory.pdf">My results</a></p>
           <p>The Lecture Style Inventory records Fascinator at 61, Inspirer at 26, Energizer at 10, and Performer at 3. These results provide a starting point for examining how I explain a subject and hold attention. My planned response is to combine focused explanations with guided notes and opportunities for students to demonstrate understanding.</p>
         </article>
-        <!-- Upcoming: when you finish one, remove " soon" from its class, add your links and reflection, and change the meta line. Delete any you leave out. -->
         <article class="card act">
           <p class="meta">Lecturing Effectively</p>
           <h3>Dual Planning Guide</h3>
           <p class="links"><a href="#lecture">Lecture Plan <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
           <p>The Dual Planning Guide places instructor explanations alongside student activity. The structure alternates short lecture segments with guided notes, peer discussion, and a closing reflection. The proposed worked example on the lecture page shows how this structure can support a lesson on phishing and security decisions.</p>
         </article>
-        <article class="card act soon"><p class="meta">Chapter 11, Facilitating Discussion</p><h3>Discussion Protocol</h3><p class="note">Planned focus: a structured discussion with an opening question, time to prepare, clear participation expectations, and a closing synthesis. This portfolio does not yet include a completed protocol or reflection.</p></article>
-        <article class="card act soon"><p class="meta">Chapter 12, Collaborative Learning</p><h3>Best of Times / Worst of Times Short Paper</h3><p class="note">Planned focus: compare helpful and difficult group-learning experiences to identify conditions that support collaboration. A completed personal account is not included in this portfolio.</p></article>
-        <article class="card act soon"><p class="meta">Collaborative Learning</p><h3>Collaborative Learning Activity Template</h3><p class="note">Planned focus: define a shared task, individual responsibilities, group roles, and evidence of learning. The completed activity template is not included in this portfolio.</p></article>
-        <article class="card act soon"><p class="meta">Chapter 14, Assessing and Evaluating Teaching</p><h3>DIY Mid-Term Teaching Evaluation</h3><p class="note">Planned focus: ask students what helps them learn, what creates difficulty, and what change would be useful. Responses would inform a specific teaching adjustment and a follow-up explanation to the class.</p></article>
-        <article class="card act soon"><p class="meta">Assessing and Evaluating Teaching</p><h3>Multiple Task Mastery Template</h3><p class="note">Planned focus: define observable tasks, describe the evidence needed to demonstrate mastery, and identify opportunities for feedback and further practice.</p></article>
       </div>
     </div>
     <div class="block prose">
@@ -1217,6 +1220,48 @@ a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:transl
           <tr><td>10</td><td>Students evaluate security and privacy questions raised by AI systems.</td><td>Case analysis of an AI agent, bot or assistant.</td><td>Case discussions drawn from current research.</td></tr>
         </tbody>
       </table></div>
+    </div>
+    <div class="block">
+      <h2>Assessment and grading</h2>
+      <p class="prose">Every graded piece maps to the course outcomes. Short checks come early and often, and the largest share of the grade goes to the user-study project, where students bring the course together.</p>
+      <div class="scroll"><table class="grading">
+        <thead><tr><th>Component</th><th>Weight</th><th>Outcomes</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>Quizzes and exit responses</td><td>10%</td><td>1, 3</td><td>Weekly</td></tr>
+          <tr><td>Reading responses</td><td>10%</td><td>1, 3, 10</td><td>Weeks 1–13</td></tr>
+          <tr><td>Interface critiques: authentication, account recovery, consent</td><td>15%</td><td>2, 4</td><td>Weeks 3, 4, 7</td></tr>
+          <tr><td>Redesign proposal with threat model</td><td>15%</td><td>5, 9</td><td>Weeks 6–9</td></tr>
+          <tr><td>AI-system case analysis</td><td>10%</td><td>10</td><td>Week 13</td></tr>
+          <tr><td>User-study project: proposal, pilot, findings, final report and presentation</td><td>40%</td><td>6, 7, 8, 9</td><td>Weeks 8–15</td></tr>
+        </tbody>
+        <tfoot><tr><th>Total</th><th>100%</th><th></th><th></th></tr></tfoot>
+      </table></div>
+      <ul class="prose policies">
+        <li><strong>Revision.</strong> Students may revise one interface critique after feedback, within a week, for up to full credit.</li>
+        <li><strong>Late work.</strong> Each student has one 48-hour extension to use without explanation. After that, late work loses 10% per day for up to three days.</li>
+        <li><strong>Low-stakes checks.</strong> The two lowest quiz or exit-response scores are dropped.</li>
+        <li><strong>Grading scale.</strong> A 90–100, B 80–89, C 70–79, D 60–69, F below 60.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h2>Signature assignments</h2>
+      <div class="grid signature">
+        <div class="card"><p class="meta">Outcomes 2, 4 · Weeks 3–7</p><h3>Interface critique</h3><p>Students choose a live login, account-recovery, or consent flow, walk through it as a typical user, and find where the design makes the secure choice harder.</p><p class="note"><strong>Deliverable:</strong> a two-page critique with annotated screenshots and two concrete fixes.</p></div>
+        <div class="card"><p class="meta">Outcomes 5, 9 · Weeks 6–9</p><h3>Redesign proposal with threat model</h3><p>Students redesign a security warning or permission request, stating which attacker it defends against and what the user needs to understand to act safely.</p><p class="note"><strong>Deliverable:</strong> a threat model, before-and-after mockups, and a one-page rationale, revised after peer feedback in a design studio session.</p></div>
+        <div class="card"><p class="meta">Outcomes 6, 7, 8 · Weeks 8–15</p><h3>User-study project</h3><p>In small groups, students plan and pilot a short interview or survey study about a security or privacy decision, then report what they found and where the study falls short.</p><p class="note"><strong>Deliverables:</strong> a study proposal with a consent plan (week 10), a pilot (week 11), a findings summary (week 12), and a final report and presentation (week 15).</p></div>
+      </div>
+    </div>
+    <div class="block prose">
+      <h2>Inclusive teaching in this course</h2>
+      <p>Security decisions look different depending on who is making them, so I design the course for students with different backgrounds, levels of confidence, and ways of taking part.</p>
+      <ul>
+        <li><strong>More than one way to participate.</strong> Students write before they speak, compare with a partner, and then share, so quieter students have a way into the discussion.</li>
+        <li><strong>Wait time.</strong> After I ask a question, I wait before taking answers, so the fastest voices do not set the pace for everyone.</li>
+        <li><strong>Clear expectations.</strong> Grading weights, rubrics, and the outcome each assignment measures are stated in the syllabus and on each assignment.</li>
+        <li><strong>Cases from many kinds of users.</strong> Examples include older adults, people who share a device, and users who rely on assistive technology, because usable security has to work for all of them.</li>
+        <li><strong>Fictional examples only.</strong> Phishing and scam messages used in class are fictional, so no one's real account or data is exposed.</li>
+        <li><strong>Accessible materials.</strong> Slides and readings are shared in advance in accessible formats, and recorded content is captioned.</li>
+      </ul>
     </div>
     <div class="block">
       <h2>Course schedule</h2>
@@ -1656,6 +1701,9 @@ a:hover .i-arrow,a:focus-visible .i-arrow,button:hover .i-arrow{transform:transl
   v.addEventListener('ended',function(){p.classList.remove('playing');});
   window.addEventListener('hashchange',function(){if(!v.paused)v.pause();});
 })();
+</script>
+<script>
+(function(){if(document.querySelector('.act.soon'))return;document.querySelectorAll('.activity-filters,.activity-status').forEach(function(el){el.remove();});})();
 </script>
 </body>
 </html>
